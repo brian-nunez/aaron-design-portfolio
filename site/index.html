@@ -42,6 +42,14 @@
       overflow-x: hidden;
     }
 
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
     .container {
       width: 100%;
       max-width: var(--max-w);
@@ -495,6 +503,9 @@
     }
 
     @media (max-width: 900px) {
+      .hero {
+        padding: 60px 0 64px;
+      }
       .hero-grid {
         grid-template-columns: 1fr;
       }
@@ -508,9 +519,72 @@
     }
 
     @media (max-width: 600px) {
+      .container {
+        padding: 0 20px;
+      }
+      .header-inner {
+        height: auto;
+        padding: 12px 0;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .nav-links a {
+        font-size: 0.84rem;
+      }
+      section {
+        padding: 52px 0;
+      }
+      .hero {
+        padding: 48px 0 56px;
+      }
+      .hero-pitch {
+        font-size: 1.02rem;
+      }
+      .btn-primary,
+      .dl-link,
+      .footer-links a,
+      .lightbox-nav,
+      .lightbox-close {
+        min-height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
       .services-grid,
       .slide-grid {
         grid-template-columns: 1fr;
+      }
+      .project-block {
+        margin-bottom: 52px;
+      }
+      .footer-links {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      .lightbox {
+        padding: 16px;
+      }
+      .lightbox-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .lightbox-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .lightbox-counter {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .lightbox-dots {
+        flex-wrap: wrap;
       }
     }
   </style>
@@ -537,7 +611,7 @@
           <div class="hero-role">Senior Presentation Designer</div>
           <div class="hero-location">Phoenix, AZ</div>
           <p class="hero-pitch">
-            I turn dense business and legal material into clear executive decks, editorial PDFs, and scalable presentation systems.
+            I turn dense business and legal material into clear executive decks, editorial PDFs, and scalable presentation&nbsp;systems.
           </p>
           <a href="#work" class="btn-primary">View Selected Work</a>
         </div>
@@ -566,18 +640,18 @@
         <div class="services-grid">
           <article class="service-card">
             <div class="eyebrow">01</div>
-            <h3>Executive Pitch Decks</h3>
-            <p>Boardroom-ready PowerPoint decks built for five-second clarity under high-stakes deadlines.</p>
+            <h3>Executive Pitch&nbsp;Decks</h3>
+            <p>Boardroom-ready PowerPoint decks built for five-second clarity under high-stakes&nbsp;deadlines.</p>
           </article>
           <article class="service-card">
             <div class="eyebrow">02</div>
-            <h3>Presentation Systems</h3>
-            <p>Modular slide masters, typography scales, and governance guides teams can use without breaking the grid.</p>
+            <h3>Presentation&nbsp;Systems</h3>
+            <p>Modular slide masters, typography scales, and governance guides teams can use without breaking the&nbsp;grid.</p>
           </article>
           <article class="service-card">
             <div class="eyebrow">03</div>
-            <h3>Editorial PDFs &amp; QA</h3>
-            <p>Client leave-behinds, reports, and proposals structured for independent reading and zero-error precision.</p>
+            <h3>Editorial PDFs &amp;&nbsp;QA</h3>
+            <p>Client leave-behinds, reports, and proposals structured for independent reading and zero-error&nbsp;precision.</p>
           </article>
         </div>
       </div>
@@ -593,8 +667,8 @@
           <div class="project-head">
             <div>
               <div class="eyebrow">Executive Pitch Deck</div>
-              <h3>Meridian Advisory — Cross-Border M&amp;A Readiness</h3>
-              <p>Restructured a dense partner draft into a five-second executive narrative with clear decision gates.</p>
+              <h3>Meridian Advisory — Cross-Border M&amp;A&nbsp;Readiness</h3>
+              <p>Restructured a dense partner draft into a five-second executive narrative with clear decision&nbsp;gates.</p>
             </div>
             <div class="project-downloads">
               <a class="dl-link" href="./assets/project-1/pitch-prototype.pdf" target="_blank" rel="noopener">View PDF</a>
@@ -623,8 +697,8 @@
           <div class="project-head">
             <div>
               <div class="eyebrow">Legal Writing &amp; Presentation Design</div>
-              <h3>Vanguard LLP — Litigation Exposure &amp; Compliance Briefing</h3>
-              <p>Tightened dense passive legalese by 70%, mapped semantic color strictly to risk state, and surfaced legal KPIs for committee review.</p>
+              <h3>Vanguard LLP — Litigation Exposure &amp; Compliance&nbsp;Briefing</h3>
+              <p>Tightened dense passive legalese by 70%, mapped semantic color strictly to risk state, and surfaced legal KPIs for committee&nbsp;review.</p>
             </div>
             <div class="project-downloads">
               <a class="dl-link" href="./assets/legal-briefing/legal-briefing.pdf" target="_blank" rel="noopener">View PDF</a>
@@ -653,8 +727,8 @@
           <div class="project-head">
             <div>
               <div class="eyebrow">Corporate Structure Chart</div>
-              <h3>Alderwood Global Holdings — Legal Entity &amp; Ownership Chart</h3>
-              <p>Official pre-closing corporate structure diagram mapping parent, holding companies, operating LLCs, partnerships, and equity percentages.</p>
+              <h3>Alderwood Global Holdings — Legal Entity &amp; Ownership&nbsp;Chart</h3>
+              <p>Official pre-closing corporate structure diagram mapping parent, holding companies, operating LLCs, partnerships, and equity&nbsp;percentages.</p>
             </div>
             <div class="project-downloads">
               <a class="dl-link" href="./assets/org-chart/alderwood-entity-structure.pdf" target="_blank" rel="noopener">View PDF</a>
@@ -686,8 +760,8 @@
         <div class="project-head" style="margin-bottom: 32px;">
           <div>
             <div class="eyebrow">Design System</div>
-            <h2 class="section-title" style="border: none; margin-bottom: 8px; padding-bottom: 0;">Alder &amp; Co. Presentation &amp; Document System</h2>
-            <p>A three-page design system covering core principles, WCAG-verified color tokens, and typography scale.</p>
+            <h2 class="section-title" style="border: none; margin-bottom: 8px; padding-bottom: 0;">Alder &amp; Co. Presentation &amp; Document&nbsp;System</h2>
+            <p>A three-page design system covering core principles, WCAG-verified color tokens, and typography&nbsp;scale.</p>
           </div>
           <div class="project-downloads" style="flex-wrap: wrap;">
             <a class="dl-link dl-link-primary" href="./assets/project-2/alder-design-system.pdf" target="_blank" rel="noopener">View PDF</a>
@@ -822,6 +896,15 @@
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLb();
     });
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 45) stepSlide(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('open')) return;
       if (e.key === 'Escape') closeLb();
