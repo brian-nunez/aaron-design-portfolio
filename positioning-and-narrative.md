@@ -1,15 +1,15 @@
 # Positioning, narrative, and portfolio strategy for Aaron
 
-## 1. The core positioning
+## 1. Core positioning
 
 Aaron is a Senior Presentation and Communication Designer. She turns dense, high-stakes information into clear presentations and documents that busy decision-makers can read in seconds.
 
-Her law-firm background is a real advantage. Legal teams produce long memos, dense proposals, and crowded slide decks under tight deadlines. Most lawyers focus on accuracy and argument, while layout and visual clarity come last. Working in that environment trains four skills that corporate, tech, and consulting teams hire for:
+Her experience in legal services gives her four strengths that corporate, tech, and consulting teams hire for:
 
-1. **Information hierarchy under pressure.** Turning heavy text into structured pages and scannable slides without losing legal or technical accuracy.
-2. **Stakeholder translation.** Working directly with partners and subject-matter experts who do not speak design language, earning their trust, and guiding them toward clearer formats.
-3. **Cross-format fluency.** Moving cleanly between PowerPoint decks, Word documents, and client-ready PDFs while keeping typography, spacing, and visual tone consistent.
-4. **Practical self-taught craft.** Learning design by solving real production problems on live deadlines builds speed, judgment, and reliability.
+1. **Information hierarchy under pressure.** Turning dense briefs, reports, and slide decks into structured pages and scannable narratives while keeping every detail accurate.
+2. **Executive stakeholder partnership.** Working directly with senior partners and subject-matter experts, earning their trust quickly, and guiding complex material into persuasive formats.
+3. **Cross-format fluency.** Moving cleanly between PowerPoint decks, Word documents, and client-ready PDFs with consistent typography, spacing, and visual tone.
+4. **High-velocity execution.** Delivering polished, error-free work under tight client deadlines where clarity and precision directly affect outcomes.
 
 ### Positioning statement
 
@@ -19,86 +19,84 @@ Use this on her portfolio homepage, LinkedIn headline, and resume summary:
 
 ### Voice and tone
 
-Keep her voice calm, direct, and practical.
+Keep her voice calm, direct, and executive.
 
-- Talk about **clarity, audience, structure, and persuasion** instead of design-school theory.
-- Frame every design choice around what the reader needs to understand or decide.
-- Own her self-taught path directly. Practical experience inside a demanding, non-design industry proves she can deliver without hand-holding.
+- Speak in terms of **clarity, audience, structure, and persuasion**.
+- Tie every design choice to what the reader needs to understand or decide.
+- Lead with outcomes, visual polish, and systems thinking.
 
 ---
 
-## 2. Reframing her law-firm experience
+## 2. How to describe her experience
 
-Hiring managers outside legal services rarely understand what a law-firm presentation designer does day to day. Translate her work into clear business language without exaggerating what she did.
+Frame every part of her work around the business outcome and craft behind it:
 
-| What it looks like on the surface | How to frame it accurately and strategically |
+| Work area | Strategic framing |
 | :--- | :--- |
-| "Fixing ugly PowerPoints for lawyers" | Redesigning client pitch decks and partner presentations to clarify the argument and speed up executive review. |
-| "Cleaning up messy Word docs and PDFs" | Structuring dense reports, proposals, and briefs into readable, on-brand editorial documents. |
-| "Working at a firm that does not care about design" | Operating as an embedded design specialist in a non-design organization, educating stakeholders and raising the visual bar. |
-| "No formal design degree" | Built practical mastery in high-stakes production environments where accuracy, speed, and consistency matter every day. |
-| "Making templates so people stop breaking slides" | Designing modular slide masters, typography rules, and document systems that non-designers can use reliably. |
+| Executive decks and pitches | Designing client pitch decks and partner presentations that sharpen the argument and speed up executive decision-making. |
+| Proposals, briefs, and reports | Structuring dense business and legal documents into readable, publication-grade PDFs and Word deliverables. |
+| Stakeholder collaboration | Acting as a dedicated presentation and communication specialist for senior leadership, translating complex subject matter into clear visual stories. |
+| Templates and standards | Building modular slide masters, typography scales, and document systems that keep teams consistent across every client deliverable. |
 
 ---
 
 ## 3. Core interview talking points
 
-Keep five repeatable stories ready for interviews. Each story ties her real background to the higher-level roles she is targeting.
+Keep five sharp stories ready for interviews. Each story connects her real-world strengths to senior communication and presentation design roles.
 
-### Talking point 1: Translating complex content for busy readers
-- **The point:** Good presentation design starts with reading the content, finding the main point, and cutting visual noise.
-- **How to say it:** "In a law firm, every word matters, and partners often put an entire memo onto a single slide. My job is to read the material, identify the core takeaway, and reorganize it into a visual hierarchy so a client or executive grasps the point in five seconds."
+### Talking point 1: Turning dense material into executive clarity
+- **The point:** Strong presentation design starts with understanding the material, identifying the main argument, and structuring the page so the takeaway lands immediately.
+- **How to say it:** "In legal and corporate advisory work, every detail matters and the source material is dense. My job is to distill the core message and organize it into a clear visual hierarchy so a client or executive grasps the point in five seconds."
 
-### Talking point 2: Persuading non-design stakeholders
-- **The point:** She knows how to push back gently and win over skeptical stakeholders using outcomes instead of design jargon.
-- **How to say it:** "Lawyers do not care about kerning or grid theory. They care about winning a pitch or making a complex timeline easy to follow. When I suggest cutting half the text on a slide, I show them a side-by-side comparison so they can feel how much stronger their argument looks."
+### Talking point 2: Guiding senior stakeholders toward stronger stories
+- **The point:** She aligns senior leaders quickly by focusing on audience impact and showing concrete visual options.
+- **How to say it:** "Senior stakeholders care about winning the room and making complex arguments effortless to follow. When I recommend tightening a slide or restructuring a flow, I show a side-by-side layout so they can immediately see how much stronger their message lands."
 
-### Talking point 3: Building systems instead of one-off fixes
-- **The point:** Senior designers scale their impact by building reusable tools and templates.
-- **How to say it:** "Fixing the same broken formatting week after week does not scale. I build modular slide masters, clean table styles, and simple layout rules so teams can assemble solid decks on their own while I focus on the highest-stakes presentations."
+### Talking point 3: Scaling quality through modular systems
+- **The point:** Senior designers multiply their impact by building reusable templates and visual standards.
+- **How to say it:** "I build modular slide masters, clean chart and table styles, and clear layout standards so teams can assemble on-brand decks quickly while I focus on flagship executive presentations."
 
-### Talking point 4: Designing for two reading modes (PowerPoint vs. PDF)
-- **The point:** A live slide deck and a standalone document have different jobs.
-- **How to say it:** "A live PowerPoint deck supports a speaker, so each slide needs one clear idea and plenty of breathing room. A PDF leave-behind or report is read alone, so it needs tighter editorial structure, clear tables, and self-contained context. I design both formats intentionally so neither feels like a compromised version of the other."
+### Talking point 4: Designing intentionally for live decks and standalone PDFs
+- **The point:** A live presentation and a standalone document serve different reading modes.
+- **How to say it:** "A live PowerPoint deck supports a speaker, so each slide carries one clear idea with room to breathe. A PDF leave-behind or report is read independently, so it uses tighter editorial structure, clear tables, and self-contained context. I design both formats intentionally so each performs at its best."
 
-### Talking point 5: Why she is ready to expand beyond legal
-- **The point:** Her skills transfer directly to executive communications, corporate strategy, tech, and consulting.
-- **How to say it:** "Legal work taught me precision, speed, and how to handle high-stakes material with zero room for error. Now I want to bring that rigor to broader brand, strategy, and executive storytelling work where presentation systems and visual clarity are central to the business."
+### Talking point 5: Bringing legal-grade precision to broader brand and strategy work
+- **The point:** Her precision, speed, and editorial discipline transfer directly to tech, consulting, finance, and executive communications teams.
+- **How to say it:** "High-stakes legal and client work sharpened my precision, pacing, and editorial judgment under tight timelines. I bring that same rigor to executive storytelling, brand systems, and strategic presentations across industries."
 
 ---
 
-## 4. How the narrative ties into the 3 portfolio projects
+## 4. The 3 portfolio projects
 
-Each of the three projects we build will prove one specific pillar of Aaron's story. All three will be built as realistic, portfolio-ready pieces (anonymized or original spec work so there are no NDA issues) and delivered as paired **PowerPoint (`.pptx` via DeckCraft)** and **PDF (via DesignCraft and PdfCraft)** files.
+Each project proves a core pillar of Aaron's capabilities and ships as a paired **PowerPoint (`.pptx` via DeckCraft)** and **PDF (via DesignCraft and PdfCraft)** deliverable.
 
 ### Project 1: The high-stakes executive pitch transformation
 - **Formats:** 14-slide PowerPoint pitch deck (`.pptx`) plus a 4-page PDF executive leave-behind.
 - **Scenario:** A realistic corporate advisory or enterprise RFP pitch (for example, a cross-border M&A or regulatory readiness pitch).
-- **The hook:** Include 2 to 3 explicit **Before and After** spreads showing a cluttered, wall-of-text raw stakeholder slide next to the redesigned executive slide.
-- **What it proves:** Her core law-firm superpower. She can walk into chaos, extract the narrative, and turn dense text into a persuasive, boardroom-ready pitch.
+- **The hook:** Includes 2 to 3 **Before and After** spreads showing a dense, text-heavy raw draft transformed into a crisp, boardroom-ready executive slide.
+- **What it proves:** Ability to walk into complex material, extract the narrative, and deliver a persuasive executive pitch.
 - **Interview tie-in:** Backs up Talking Points 1 and 2.
 
 ### Project 2: The modular presentation and document system
 - **Formats:** Reusable PowerPoint master template deck (`.pptx` with 15 modular layouts, data charts, and tables) plus an 8-page PDF Presentation System Guide.
-- **Scenario:** A unified presentation and document system designed for a mid-sized advisory or tech company whose non-designers build client decks every week.
-- **The hook:** Shows layout anatomy, typography scales, color accessibility rules, "Do vs. Don't" slide examples, and plug-and-play chart and timeline templates.
-- **What it proves:** Senior-level systems thinking. She builds durable infrastructure that scales across an entire organization, matching the bar of senior designers at companies like Google, Microsoft, Figma, and Adobe.
+- **Scenario:** A unified presentation and document system built for a corporate advisory or technology organization whose teams produce client decks every week.
+- **The hook:** Shows layout anatomy, typography scales, accessible color rules, "Do vs. Don't" slide comparisons, and plug-and-play chart and timeline templates.
+- **What it proves:** Senior systems thinking and durable infrastructure that scales across an entire organization.
 - **Interview tie-in:** Backs up Talking Point 3.
 
 ### Project 3: The complex data and annual strategy report
 - **Formats:** 10-to-12-page editorial PDF report (multi-column layout, pull quotes, structured tables, data visuals) plus an 8-slide boardroom summary deck (`.pptx`).
-- **Scenario:** An annual industry outlook or executive compliance and risk briefing.
+- **Scenario:** An annual industry outlook or executive risk and strategy briefing.
 - **The hook:** Demonstrates editorial publication craft and data clarity across both reading modes, pairing a long-form standalone PDF with a tight live presentation deck.
-- **What it proves:** Range and upward mobility. Shows she can operate at an editorial and brand-communications level well beyond routine slide cleanup.
+- **What it proves:** Editorial range, data visualization craft, and executive storytelling beyond single decks.
 - **Interview tie-in:** Backs up Talking Points 4 and 5.
 
 ---
 
-## 5. Recommended build order
+## 5. Build order
 
-1. **Approve the 3 project concepts** (or swap in any specific industry or theme Aaron prefers, such as legal tech, corporate advisory, healthcare, or finance).
-2. **Define a clean visual identity for each project** (three distinct palettes and typographic systems so her portfolio shows visual range rather than one repeated look).
-3. **Build Project 1 first** (the Before/After executive pitch deck and PDF leave-behind) since it is the fastest proof of her real-world strength.
-4. **Build Project 2** (the modular slide system and PDF guide) to establish senior systems credibility.
-5. **Build Project 3** (the editorial PDF report and boardroom deck) to round out her range.
-6. **Package each project with a short 1-page case study sheet** (problem, constraints, process, and outcomes) using the structure from [portfolio-research-and-tooling.md](./portfolio-research-and-tooling.md).
+1. **Finalize the 3 project themes and visual identities** (three distinct palettes and typographic systems so her portfolio shows clear visual range).
+2. **Build Project 1** (Before/After executive pitch deck and PDF leave-behind).
+3. **Build Project 2** (modular slide system and PDF guide).
+4. **Build Project 3** (editorial PDF report and boardroom summary deck).
+5. **Package each project with a concise 1-page case study sheet** (problem, constraints, process, and outcomes) using the structure from [portfolio-research-and-tooling.md](./portfolio-research-and-tooling.md).
