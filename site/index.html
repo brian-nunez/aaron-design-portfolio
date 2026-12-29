@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aaron — Senior Presentation &amp; Communication Designer</title>
+    <meta
+      name="description"
+      content="Portfolio of Aaron, Senior Presentation & Communication Designer."
+    />
+    <style>
+      :root {
+        --bg: #fafaf8;
+        --surface: #ffffff;
+        --ink: #171715;
+        --muted: #5f5e59;
+        --line: #e4e2dc;
+        --accent: #2f4f46;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121210;
+          --surface: #1a1a17;
+          --ink: #f2f1ec;
+          --muted: #a4a299;
+          --line: #2a2a25;
+          --accent: #8fb8aa;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+      }
+
+      .frame {
+        max-width: 720px;
+        width: 100%;
+        margin: auto;
+      }
+
+      .eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 1.25rem;
+        font-weight: 600;
+      }
+
+      h1 {
+        font-size: clamp(2.25rem, 6vw, 4rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        margin: 0 0 1.25rem;
+      }
+
+      .lead {
+        font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+        color: var(--muted);
+        max-width: 52ch;
+        margin: 0 0 2.5rem;
+      }
+
+      .rule {
+        height: 1px;
+        background: var(--line);
+        border: 0;
+        margin: 0 0 1.5rem;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 2rem;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .meta strong {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="frame">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Aaron</h1>
+      <p class="lead">
+        Senior Presentation &amp; Communication Designer. Turning complex ideas
+        into clear narratives, executive decks, and visual systems.
+      </p>
+      <hr class="rule" />
+      <div class="meta">
+        <span class="status">
+          <span class="dot" aria-hidden="true"></span>
+          Site in progress
+        </span>
+        <span><strong>Focus:</strong> Presentations &amp; Visual Communication</span>
+      </div>
+    </main>
+  </body>
+</html>
