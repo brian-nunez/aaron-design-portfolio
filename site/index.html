@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-radius="0" data-grid="off" data-wcag="off">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,19 +15,12 @@
       --ink: #373423;
       --ink-muted: #5B553E;
       --accent: #A4301B;
-      --accent-soft: #F7E4DB;
       --border: #DFD2B6;
       --border-strong: #C9B994;
-      --radius: 0px;
-      --max-w: 1200px;
-      --gutter: 24px;
+      --max-w: 1140px;
       --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
       --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-    }
-
-    html[data-radius="8"] {
-      --radius: 8px;
     }
 
     *, *::before, *::after {
@@ -45,83 +38,18 @@
     }
 
     body {
-      position: relative;
-      line-height: 1.6;
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
-    /* 12-Column Visual Grid Overlay */
-    .grid-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-      display: none;
-      justify-content: center;
-      padding: 0 24px;
-    }
-
-    html[data-grid="on"] .grid-overlay {
-      display: flex;
-    }
-
-    .grid-overlay-inner {
-      width: 100%;
-      max-width: var(--max-w);
-      height: 100%;
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: var(--gutter);
-    }
-
-    .grid-col {
-      background: rgba(164, 48, 27, 0.065);
-      border-left: 1px dashed rgba(164, 48, 27, 0.24);
-      border-right: 1px dashed rgba(164, 48, 27, 0.24);
-    }
-
-    /* WCAG Badge visibility */
-    .wcag-badge {
-      display: none;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 2px 7px;
-      background: var(--ink);
-      color: var(--cream);
-      border-radius: var(--radius);
-      vertical-align: middle;
-    }
-
-    html[data-wcag="on"] .wcag-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .wcag-always {
-      display: inline-flex;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 3px 8px;
-      background: var(--ink);
-      color: var(--cream);
-      border-radius: var(--radius);
-    }
-
-    /* Container */
     .container {
       width: 100%;
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
-    /* Top Header + Design Inspector */
+    /* Header */
     .site-header {
       position: sticky;
       top: 0;
@@ -135,10 +63,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 64px;
-      flex-wrap: wrap;
-      padding: 10px 0;
+      height: 64px;
     }
 
     .brand {
@@ -147,18 +72,17 @@
       font-weight: 700;
       color: var(--ink);
       text-decoration: none;
-      letter-spacing: -0.01em;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 28px;
       list-style: none;
     }
 
     .nav-links a {
-      font-size: 0.875rem;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--ink-muted);
       text-decoration: none;
@@ -169,45 +93,11 @@
       color: var(--accent);
     }
 
-    .inspector-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .toggle-btn {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 6px 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--cream-card);
-      color: var(--ink);
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .toggle-btn:hover {
-      border-color: var(--ink);
-    }
-
-    .toggle-btn[aria-pressed="true"] {
-      background: var(--accent);
-      color: #FFFFFF;
-      border-color: var(--accent);
-    }
-
-    /* Hero Section */
+    /* Hero */
     .hero {
       background: var(--sand);
       border-bottom: 1px solid var(--border-strong);
-      padding: 72px 0 80px;
-      position: relative;
-      overflow: hidden;
+      padding: 84px 0 88px;
     }
 
     .hero-grid {
@@ -217,34 +107,20 @@
       align-items: center;
     }
 
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     .hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+      font-size: clamp(2.8rem, 5.2vw, 4.3rem);
       line-height: 1.06;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       letter-spacing: -0.02em;
     }
 
     .hero-role {
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--ink);
       margin-bottom: 4px;
@@ -252,37 +128,26 @@
 
     .hero-location {
       font-style: italic;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--ink-muted);
       margin-bottom: 24px;
     }
 
     .hero-pitch {
-      font-size: 1.15rem;
-      line-height: 1.65;
+      font-size: 1.12rem;
       color: var(--ink);
-      max-width: 580px;
-      margin-bottom: 32px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
+      max-width: 520px;
+      margin-bottom: 30px;
     }
 
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      display: inline-block;
       background: var(--accent);
       color: #FFFFFF;
       font-weight: 600;
-      font-size: 0.92rem;
-      padding: 12px 22px;
+      font-size: 0.9rem;
+      padding: 12px 24px;
       text-decoration: none;
-      border-radius: var(--radius);
-      border: 1px solid var(--accent);
       transition: background 0.15s ease;
     }
 
@@ -290,196 +155,119 @@
       background: #892615;
     }
 
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.92rem;
-      padding: 12px 22px;
-      text-decoration: none;
-      border-radius: var(--radius);
-      border: 1px solid var(--ink);
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-secondary:hover {
-      background: var(--ink);
-      color: var(--cream);
-    }
-
     .hero-motif {
       display: flex;
       justify-content: flex-end;
-      align-items: center;
     }
 
     .hero-motif svg {
       width: 100%;
-      max-width: 420px;
+      max-width: 390px;
       height: auto;
     }
 
-    /* Section chrome */
+    /* Sections */
     section {
-      padding: 76px 0;
+      padding: 72px 0;
     }
 
     .section-alt {
       background: var(--cream-card);
       border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
     }
 
-    .section-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 40px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-strong);
-      flex-wrap: wrap;
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
     }
 
-    .section-header h2 {
+    .section-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.9rem, 3vw, 2.6rem);
-      line-height: 1.15;
+      font-size: clamp(1.85rem, 2.8vw, 2.4rem);
       color: var(--ink);
+      margin-bottom: 36px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-strong);
     }
 
-    .section-header p {
-      color: var(--ink-muted);
-      max-width: 480px;
-      font-size: 0.98rem;
-    }
-
-    /* Services Grid */
+    /* Services */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: var(--gutter);
+      gap: 24px;
     }
 
     .service-card {
       background: var(--cream-card);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--ink);
-      padding: 28px;
-      border-radius: var(--radius);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .service-icon {
-      width: 38px;
-      height: 38px;
-      color: var(--accent);
-    }
-
-    .service-num {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      text-transform: uppercase;
+      border-top: 2px solid var(--ink);
+      padding: 26px;
     }
 
     .service-card h3 {
       font-family: var(--font-serif);
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       color: var(--ink);
-      line-height: 1.25;
+      margin: 8px 0 10px;
     }
 
     .service-card p {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--ink-muted);
-      line-height: 1.6;
     }
 
-    /* Case Study Blocks */
+    /* Work */
     .project-block {
-      margin-bottom: 80px;
+      margin-bottom: 72px;
     }
 
     .project-block:last-child {
       margin-bottom: 0;
     }
 
-    .project-meta-strip {
-      display: grid;
-      grid-template-columns: 7fr 5fr;
-      gap: 32px;
-      align-items: end;
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
       margin-bottom: 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
-    .project-meta-strip h3 {
+    .project-head h3 {
       font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
       color: var(--ink);
-      margin: 6px 0 10px;
-      line-height: 1.2;
+      margin-bottom: 6px;
     }
 
-    .project-meta-strip p {
+    .project-head p {
       color: var(--ink-muted);
-      font-size: 0.96rem;
-    }
-
-    .project-specs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      background: var(--cream-card);
-      border: 1px solid var(--border);
-      padding: 16px;
-      border-radius: var(--radius);
-    }
-
-    .spec-item span {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 2px;
-    }
-
-    .spec-item strong {
-      font-size: 0.86rem;
-      color: var(--ink);
-      font-weight: 600;
+      font-size: 0.95rem;
+      max-width: 600px;
     }
 
     .project-downloads {
       display: flex;
       gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 16px;
+      flex-shrink: 0;
     }
 
     .dl-link {
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 7px 12px;
+      padding: 8px 13px;
       border: 1px solid var(--ink);
       color: var(--ink);
       text-decoration: none;
-      border-radius: var(--radius);
       transition: all 0.15s ease;
     }
 
@@ -488,20 +276,18 @@
       color: var(--cream);
     }
 
-    /* Slide Gallery Grid */
-    .slide-grid-3 {
+    .slide-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: var(--gutter);
+      gap: 20px;
     }
 
     .slide-card {
-      background: var(--cream-card);
+      background: var(--cream);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
       overflow: hidden;
-      transition: border-color 0.15s ease, transform 0.15s ease;
       cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
     .slide-card:hover {
@@ -514,380 +300,53 @@
       aspect-ratio: 16 / 9;
       object-fit: cover;
       display: block;
-      border-bottom: 1px solid var(--border);
     }
 
     .slide-caption {
-      padding: 12px 14px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--ink);
+      border-top: 1px solid var(--border);
     }
 
     .slide-caption code {
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Upgraded Clean Beauty Live 16:9 Slides */
-    .live-slides-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .live-slide {
-      background: var(--cream-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 36px 40px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .live-slide-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 24px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .live-slide-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .live-slide-headline {
-      font-family: var(--font-serif);
-      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-      color: var(--ink);
-      line-height: 1.2;
-      max-width: 780px;
-    }
-
-    .live-slide-index {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-      letter-spacing: 0.08em;
-    }
-
-    /* Clean Beauty Slide 1: Our Story Bento */
-    .beauty-bento {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .bento-tile {
-      padding: 22px;
-      border-radius: var(--radius);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 165px;
-    }
-
-    .bento-terracotta {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .bento-sand {
-      background: var(--sand);
-      color: var(--ink);
-      border: 1px solid var(--border-strong);
-    }
-
-    .bento-cream {
-      background: var(--cream);
-      color: var(--ink);
-      border: 1px solid var(--border);
-    }
-
-    .bento-ink {
-      background: var(--ink);
-      color: var(--cream);
-    }
-
-    .bento-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      opacity: 0.85;
-      margin-bottom: 10px;
-    }
-
-    .bento-tile h4 {
-      font-family: var(--font-serif);
-      font-size: 1.15rem;
-      line-height: 1.3;
-      margin-bottom: 8px;
-    }
-
-    .bento-tile p {
-      font-size: 0.88rem;
-      line-height: 1.5;
-      opacity: 0.94;
-    }
-
-    /* Clean Beauty Slide 2: Mission & Core Values */
-    .mission-split {
-      display: grid;
-      grid-template-columns: 5fr 7fr;
-      gap: 28px;
-      align-items: stretch;
-    }
-
-    .mission-quote-box {
-      background: var(--sand);
-      border-left: 4px solid var(--accent);
-      padding: 28px;
-      border-radius: var(--radius);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .mission-quote-box blockquote {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      line-height: 1.4;
-      color: var(--ink);
-    }
-
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .value-card {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      padding: 20px;
-      border-radius: var(--radius);
-    }
-
-    .value-badge {
-      display: inline-block;
-      width: 28px;
-      height: 28px;
-      line-height: 28px;
-      text-align: center;
-      background: var(--accent);
-      color: #FFFFFF;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      border-radius: var(--radius);
-      margin-bottom: 10px;
-    }
-
-    .value-card h4 {
-      font-size: 1rem;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .value-card p {
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-      line-height: 1.5;
-    }
-
-    /* Clean Beauty Slide 3: Impact KPI Strip */
-    .impact-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .impact-card {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      padding: 24px 20px;
-      border-radius: var(--radius);
-    }
-
-    .impact-num {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 3.2vw, 2.75rem);
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1.05;
-      margin-bottom: 10px;
-    }
-
-    .impact-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-
-    .impact-desc {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-      line-height: 1.45;
-    }
-
-    .impact-footnote {
-      margin-top: 20px;
-      padding: 14px 18px;
-      background: var(--ink);
-      color: var(--cream);
-      border-radius: var(--radius);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-
-    .impact-footnote code {
-      font-family: var(--font-mono);
-      color: var(--sand);
-      font-size: 12px;
-    }
-
-    /* Palette & WCAG System Section */
-    .palette-bar {
-      display: flex;
-      height: 44px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-bottom: 28px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .bar-60 {
-      flex: 60;
-      background: var(--cream);
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      padding: 0 16px;
-      border-right: 1px solid var(--border-strong);
-    }
-
-    .bar-30 {
-      flex: 30;
-      background: var(--ink);
-      color: var(--cream);
-      display: flex;
-      align-items: center;
-      padding: 0 14px;
-    }
-
-    .bar-10 {
-      flex: 10;
-      background: var(--accent);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .swatches-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 16px;
-    }
-
-    .swatch-card {
-      background: var(--cream-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .swatch-chip {
-      height: 88px;
-      padding: 12px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-end;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .swatch-body {
-      padding: 14px;
-    }
-
-    .swatch-body h4 {
-      font-size: 0.94rem;
-      color: var(--ink);
-      margin-bottom: 2px;
-    }
-
-    .swatch-hex {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .swatch-role {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
     }
 
     /* Footer */
     footer {
       background: var(--ink);
       color: var(--cream);
-      padding: 56px 0;
+      padding: 48px 0;
     }
 
     .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
     .footer-inner h2 {
       font-family: var(--font-serif);
-      font-size: 1.9rem;
-      margin-bottom: 6px;
+      font-size: 1.55rem;
+      margin-bottom: 4px;
     }
 
     .footer-inner p {
       color: var(--sand);
-      font-size: 0.96rem;
+      font-size: 0.92rem;
     }
 
     .footer-links {
       display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 14px;
     }
 
     .footer-links a {
@@ -896,8 +355,7 @@
       color: var(--cream);
       text-decoration: none;
       border: 1px solid rgba(255, 247, 228, 0.35);
-      padding: 9px 14px;
-      border-radius: var(--radius);
+      padding: 8px 14px;
     }
 
     .footer-links a:hover {
@@ -906,7 +364,7 @@
       border-color: var(--sand);
     }
 
-    /* Lightbox Modal */
+    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -923,9 +381,8 @@
     }
 
     .lightbox-inner {
-      max-width: 1120px;
+      max-width: 1100px;
       width: 100%;
-      position: relative;
     }
 
     .lightbox img {
@@ -933,7 +390,6 @@
       height: auto;
       display: block;
       border: 1px solid rgba(255, 247, 228, 0.25);
-      border-radius: var(--radius);
     }
 
     .lightbox-bar {
@@ -955,99 +411,53 @@
       font-weight: 600;
       padding: 7px 14px;
       cursor: pointer;
-      border-radius: var(--radius);
     }
 
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero-grid,
-      .project-meta-strip,
-      .mission-split {
+    @media (max-width: 900px) {
+      .hero-grid {
         grid-template-columns: 1fr;
-      }
-      .services-grid,
-      .slide-grid-3 {
-        grid-template-columns: 1fr 1fr;
-      }
-      .beauty-bento,
-      .impact-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .swatches-grid {
-        grid-template-columns: repeat(2, 1fr);
       }
       .hero-motif {
         display: none;
       }
+      .services-grid,
+      .slide-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 600px) {
       .services-grid,
-      .slide-grid-3,
-      .beauty-bento,
-      .impact-grid,
-      .values-grid,
-      .swatches-grid {
+      .slide-grid {
         grid-template-columns: 1fr;
-      }
-      .live-slide {
-        padding: 24px 20px;
-      }
-      .nav-links {
-        display: none;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Toggleable 12-Column Editorial Grid Overlay -->
-  <div class="grid-overlay" aria-hidden="true">
-    <div class="grid-overlay-inner">
-      <div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div>
-      <div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div>
-      <div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div>
-      <div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div>
-    </div>
-  </div>
-
-  <!-- Sticky Navigation + Live Design Inspector -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">Aaron</a>
       <ul class="nav-links">
         <li><a href="#services">Services</a></li>
-        <li><a href="#work">Selected Work</a></li>
-        <li><a href="#system">Color &amp; System</a></li>
+        <li><a href="#work">Work</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <div class="inspector-bar" role="group" aria-label="Design inspector controls">
-        <button id="btn-grid" class="toggle-btn" type="button" aria-pressed="false">Grid: Off</button>
-        <button id="btn-radius" class="toggle-btn" type="button" aria-pressed="false">Corners: 0px</button>
-        <button id="btn-wcag" class="toggle-btn" type="button" aria-pressed="false">WCAG: Off</button>
-      </div>
     </div>
   </header>
 
-  <!-- Hero -->
   <main id="top">
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">
-            <span>Senior Presentation &amp; Communication Designer</span>
-            <span class="wcag-badge">8.94:1 AAA Ink/Sand</span>
-          </div>
           <h1>Hi, I'm Aaron.</h1>
-          <div class="hero-role">Presentation &amp; Editorial Systems</div>
-          <div class="hero-location">Based in Phoenix, AZ</div>
+          <div class="hero-role">Senior Presentation Designer</div>
+          <div class="hero-location">Phoenix, AZ</div>
           <p class="hero-pitch">
-            I turn dense business and legal material into clear executive decks, editorial PDFs, and scalable presentation systems that busy decision-makers can read in five seconds.
+            I turn dense business and legal material into clear executive decks, editorial PDFs, and scalable presentation systems.
           </p>
-          <div class="hero-actions">
-            <a href="#work" class="btn-primary">View Selected Work</a>
-            <a href="#system" class="btn-secondary">Palette &amp; System Specs</a>
-          </div>
+          <a href="#work" class="btn-primary">View Selected Work</a>
         </div>
         <div class="hero-motif" aria-hidden="true">
           <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1055,401 +465,135 @@
             <polygon points="75,180 185,95 185,245 75,310" stroke="#373423" stroke-width="1.35" fill="none" />
             <polygon points="185,180 295,95 295,245 185,310" stroke="#373423" stroke-width="1.35" fill="none" />
             <line x1="185" y1="310" x2="400" y2="115" stroke="#373423" stroke-width="1" />
-            <line x1="185" y1="310" x2="400" y2="138" stroke="#373423" stroke-width="1" />
-            <line x1="185" y1="310" x2="400" y2="162" stroke="#373423" stroke-width="1" />
-            <line x1="185" y1="310" x2="400" y2="186" stroke="#373423" stroke-width="1" />
-            <line x1="185" y1="310" x2="400" y2="210" stroke="#373423" stroke-width="1" />
-            <line x1="185" y1="310" x2="400" y2="234" stroke="#373423" stroke-width="1" />
-            <line x1="185" y1="310" x2="400" y2="258" stroke="#373423" stroke-width="1" />
-            <line x1="185" y1="310" x2="400" y2="282" stroke="#373423" stroke-width="1" />
+            <line x1="185" y1="310" x2="400" y2="140" stroke="#373423" stroke-width="1" />
+            <line x1="185" y1="310" x2="400" y2="165" stroke="#373423" stroke-width="1" />
+            <line x1="185" y1="310" x2="400" y2="190" stroke="#373423" stroke-width="1" />
+            <line x1="185" y1="310" x2="400" y2="215" stroke="#373423" stroke-width="1" />
+            <line x1="185" y1="310" x2="400" y2="240" stroke="#373423" stroke-width="1" />
+            <line x1="185" y1="310" x2="400" y2="265" stroke="#373423" stroke-width="1" />
             <line x1="20" y1="310" x2="400" y2="310" stroke="#A4301B" stroke-width="2" />
-            <circle cx="185" cy="95" r="4" fill="#A4301B" />
-            <circle cx="295" cy="95" r="4" fill="#373423" />
           </svg>
         </div>
       </div>
     </section>
 
-    <!-- Services Offered -->
     <section id="services">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow">01 / Capabilities</div>
-            <h2>Services Offered</h2>
-          </div>
-          <p>Structured visual communication for executive leadership, legal and advisory teams, and growing brands.</p>
-        </div>
+        <div class="eyebrow">Capabilities</div>
+        <h2 class="section-title">Services</h2>
         <div class="services-grid">
           <article class="service-card">
-            <svg class="service-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="3" y="6" width="30" height="20" />
-              <line x1="3" y1="13" x2="33" y2="13" />
-              <line x1="12" y1="30" x2="24" y2="30" />
-              <line x1="18" y1="26" x2="18" y2="30" />
-            </svg>
-            <div class="service-num">01 / Live Presentations</div>
+            <div class="eyebrow">01</div>
             <h3>Executive Pitch Decks</h3>
-            <p>Distilling dense partner memos, strategy briefs, and RFP responses into persuasive, scannable PowerPoint decks engineered for high-stakes boardroom review.</p>
+            <p>Boardroom-ready PowerPoint decks built for five-second clarity under high-stakes deadlines.</p>
           </article>
-
           <article class="service-card">
-            <svg class="service-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="4" y="4" width="12" height="12" />
-              <rect x="20" y="4" width="12" height="12" />
-              <rect x="4" y="20" width="28" height="12" />
-            </svg>
-            <div class="service-num">02 / Scalable Standards</div>
-            <h3>Presentation &amp; Document Systems</h3>
-            <p>Designing modular slide masters, WCAG-verified color tokens, typography scales, and governance guides so non-design teams build on-brand decks without breaking the grid.</p>
+            <div class="eyebrow">02</div>
+            <h3>Presentation Systems</h3>
+            <p>Modular slide masters, typography scales, and governance guides teams can use without breaking the grid.</p>
           </article>
-
           <article class="service-card">
-            <svg class="service-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
-              <circle cx="18" cy="18" r="14" />
-              <circle cx="18" cy="18" r="9" />
-              <circle cx="18" cy="18" r="4" />
-            </svg>
-            <div class="service-num">03 / Precision &amp; Polish</div>
-            <h3>Editorial PDFs &amp; Narrative QA</h3>
-            <p>Structuring standalone client leave-behinds, annual reports, and marketing materials with publication-grade typography, rigorous proofreading, and zero-error accuracy.</p>
+            <div class="eyebrow">03</div>
+            <h3>Editorial PDFs &amp; QA</h3>
+            <p>Client leave-behinds, reports, and proposals structured for independent reading and zero-error precision.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Selected Work -->
     <section id="work" class="section-alt">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow">02 / Portfolio Showcase</div>
-            <h2>Selected Work</h2>
-          </div>
-          <p>Click any rendered slide to inspect full-screen, or toggle the 12-column grid and corner controls in the top bar.</p>
-        </div>
+        <div class="eyebrow">Portfolio</div>
+        <h2 class="section-title">Selected Work</h2>
 
         <!-- Project 01 -->
         <div class="project-block">
-          <div class="project-meta-strip">
+          <div class="project-head">
             <div>
-              <div class="eyebrow">Project 01 · Executive Pitch Transformation</div>
+              <div class="eyebrow">01 · Executive Pitch Deck</div>
               <h3>Meridian Advisory — Cross-Border M&amp;A Readiness</h3>
-              <p>Transformed a dense, 8-bullet partner status draft into a 5-second executive narrative with explicit decision triggers, parallel regulatory sequencing, and zero lost legal nuance.</p>
-              <div class="project-downloads">
-                <a class="dl-link" href="./assets/project-1/pitch-prototype.pptx" download>Download .PPTX</a>
-                <a class="dl-link" href="./assets/project-1/pitch-prototype.pdf" target="_blank" rel="noopener">View PDF</a>
-              </div>
+              <p>Restructured a dense partner draft into a five-second executive narrative with clear decision gates.</p>
             </div>
-            <div class="project-specs">
-              <div class="spec-item"><span>Role</span><strong>Lead Presentation Designer</strong></div>
-              <div class="spec-item"><span>Formats</span><strong>16:9 PowerPoint + PDF</strong></div>
-              <div class="spec-item"><span>Focus</span><strong>Before/After Hierarchy</strong></div>
-              <div class="spec-item"><span>Outcome</span><strong>95s Read → 5s Scan</strong></div>
+            <div class="project-downloads">
+              <a class="dl-link" href="./assets/project-1/pitch-prototype.pptx" download>.PPTX</a>
+              <a class="dl-link" href="./assets/project-1/pitch-prototype.pdf" target="_blank" rel="noopener">PDF</a>
             </div>
           </div>
 
-          <div class="slide-grid-3">
-            <figure class="slide-card" data-lightbox="./assets/project-1/slide-1.png" data-caption="Project 01 — Slide 01: Executive Cover &amp; Headline Impact Strip">
-              <img src="./assets/project-1/slide-1.png" alt="Project 1 Slide 1 Executive Cover" loading="lazy" />
-              <figcaption class="slide-caption"><span>Executive Cover &amp; KPI Strip</span><code>01 / 03</code></figcaption>
+          <div class="slide-grid">
+            <figure class="slide-card" data-lightbox="./assets/project-1/slide-1.png" data-caption="Meridian Advisory — Executive Cover">
+              <img src="./assets/project-1/slide-1.png" alt="Executive Cover" loading="lazy" />
+              <figcaption class="slide-caption"><span>Executive Cover</span><code>01 / 03</code></figcaption>
             </figure>
-            <figure class="slide-card" data-lightbox="./assets/project-1/slide-2.png" data-caption="Project 01 — Slide 02: Before &amp; After Narrative Transformation">
-              <img src="./assets/project-1/slide-2.png" alt="Project 1 Slide 2 Before and After Transformation" loading="lazy" />
-              <figcaption class="slide-caption"><span>Before &amp; After Transformation</span><code>02 / 03</code></figcaption>
+            <figure class="slide-card" data-lightbox="./assets/project-1/slide-2.png" data-caption="Meridian Advisory — Before &amp; After Transformation">
+              <img src="./assets/project-1/slide-2.png" alt="Before and After Transformation" loading="lazy" />
+              <figcaption class="slide-caption"><span>Before &amp; After</span><code>02 / 03</code></figcaption>
             </figure>
-            <figure class="slide-card" data-lightbox="./assets/project-1/slide-3.png" data-caption="Project 01 — Slide 03: Three-Phase Regulatory Roadmap">
-              <img src="./assets/project-1/slide-3.png" alt="Project 1 Slide 3 Execution Roadmap" loading="lazy" />
-              <figcaption class="slide-caption"><span>Three-Phase Deal Roadmap</span><code>03 / 03</code></figcaption>
+            <figure class="slide-card" data-lightbox="./assets/project-1/slide-3.png" data-caption="Meridian Advisory — Three-Phase Roadmap">
+              <img src="./assets/project-1/slide-3.png" alt="Deal Roadmap" loading="lazy" />
+              <figcaption class="slide-caption"><span>Deal Roadmap</span><code>03 / 03</code></figcaption>
             </figure>
           </div>
         </div>
 
         <!-- Project 02 -->
         <div class="project-block">
-          <div class="project-meta-strip">
+          <div class="project-head">
             <div>
-              <div class="eyebrow">Project 02 · Modular Presentation &amp; Document System</div>
-              <h3>Alder &amp; Co. — Communication &amp; Slide Governance System</h3>
-              <p>A 6-page system manual engineered for advisory teams: WCAG 2.1 color tokens, true-size typography scales, a 12-column slide grid blueprint, 6 reusable master layouts, and visual Do vs. Don't guardrails.</p>
-              <div class="project-downloads">
-                <a class="dl-link" href="./assets/project-2/system-guide.pptx" download>Download .PPTX</a>
-                <a class="dl-link" href="./assets/project-2/system-guide.pdf" target="_blank" rel="noopener">View PDF</a>
-              </div>
+              <div class="eyebrow">02 · Presentation System</div>
+              <h3>Alder &amp; Co. — Communication &amp; Slide System</h3>
+              <p>Modular master slides, WCAG-verified color tokens, typography scale, and Do vs. Don't slide governance.</p>
             </div>
-            <div class="project-specs">
-              <div class="spec-item"><span>Role</span><strong>Design Systems Lead</strong></div>
-              <div class="spec-item"><span>Formats</span><strong>Master Deck + System PDF</strong></div>
-              <div class="spec-item"><span>Focus</span><strong>WCAG Tokens &amp; Grid Rules</strong></div>
-              <div class="spec-item"><span>Outcome</span><strong>52% Faster Deck Cycles</strong></div>
+            <div class="project-downloads">
+              <a class="dl-link" href="./assets/project-2/system-guide.pptx" download>.PPTX</a>
+              <a class="dl-link" href="./assets/project-2/system-guide.pdf" target="_blank" rel="noopener">PDF</a>
             </div>
           </div>
 
-          <div class="slide-grid-3">
-            <figure class="slide-card" data-lightbox="./assets/project-2/page-1.png" data-caption="Project 02 — Page 01: System Cover &amp; Core Principles">
-              <img src="./assets/project-2/page-1.png" alt="Project 2 Page 1 System Cover" loading="lazy" />
-              <figcaption class="slide-caption"><span>Cover &amp; System Principles</span><code>01 / 06</code></figcaption>
+          <div class="slide-grid">
+            <figure class="slide-card" data-lightbox="./assets/project-2/page-1.png" data-caption="Alder &amp; Co. — System Cover">
+              <img src="./assets/project-2/page-1.png" alt="System Cover" loading="lazy" />
+              <figcaption class="slide-caption"><span>System Overview</span><code>01 / 06</code></figcaption>
             </figure>
-            <figure class="slide-card" data-lightbox="./assets/project-2/page-2.png" data-caption="Project 02 — Page 02: Color Palette &amp; WCAG 2.1 Accessibility Rules">
-              <img src="./assets/project-2/page-2.png" alt="Project 2 Page 2 Color Palette and WCAG" loading="lazy" />
-              <figcaption class="slide-caption"><span>Color &amp; WCAG Contrast</span><code>02 / 06</code></figcaption>
+            <figure class="slide-card" data-lightbox="./assets/project-2/page-2.png" data-caption="Alder &amp; Co. — Color &amp; Accessibility">
+              <img src="./assets/project-2/page-2.png" alt="Color and Accessibility" loading="lazy" />
+              <figcaption class="slide-caption"><span>Color &amp; Contrast</span><code>02 / 06</code></figcaption>
             </figure>
-            <figure class="slide-card" data-lightbox="./assets/project-2/page-3.png" data-caption="Project 02 — Page 03: Typography Scale &amp; Sizing Rules">
-              <img src="./assets/project-2/page-3.png" alt="Project 2 Page 3 Typography Scale" loading="lazy" />
-              <figcaption class="slide-caption"><span>Typography Scale &amp; Sizing</span><code>03 / 06</code></figcaption>
+            <figure class="slide-card" data-lightbox="./assets/project-2/page-3.png" data-caption="Alder &amp; Co. — Typography Scale">
+              <img src="./assets/project-2/page-3.png" alt="Typography Scale" loading="lazy" />
+              <figcaption class="slide-caption"><span>Typography</span><code>03 / 06</code></figcaption>
             </figure>
-            <figure class="slide-card" data-lightbox="./assets/project-2/page-4.png" data-caption="Project 02 — Page 04: 12-Column Grid, Margins &amp; Slide Anatomy">
-              <img src="./assets/project-2/page-4.png" alt="Project 2 Page 4 Grid and Margins" loading="lazy" />
-              <figcaption class="slide-caption"><span>12-Column Grid &amp; Margins</span><code>04 / 06</code></figcaption>
+            <figure class="slide-card" data-lightbox="./assets/project-2/page-4.png" data-caption="Alder &amp; Co. — Grid &amp; Margins">
+              <img src="./assets/project-2/page-4.png" alt="Grid and Margins" loading="lazy" />
+              <figcaption class="slide-caption"><span>Grid &amp; Margins</span><code>04 / 06</code></figcaption>
             </figure>
-            <figure class="slide-card" data-lightbox="./assets/project-2/page-5.png" data-caption="Project 02 — Page 05: Modular Layout Archetypes &amp; Data Styling">
-              <img src="./assets/project-2/page-5.png" alt="Project 2 Page 5 Modular Layouts" loading="lazy" />
-              <figcaption class="slide-caption"><span>Modular Master Layouts</span><code>05 / 06</code></figcaption>
+            <figure class="slide-card" data-lightbox="./assets/project-2/page-5.png" data-caption="Alder &amp; Co. — Modular Master Layouts">
+              <img src="./assets/project-2/page-5.png" alt="Modular Layouts" loading="lazy" />
+              <figcaption class="slide-caption"><span>Master Layouts</span><code>05 / 06</code></figcaption>
             </figure>
-            <figure class="slide-card" data-lightbox="./assets/project-2/page-6.png" data-caption="Project 02 — Page 06: Do's and Don'ts Slide Governance">
-              <img src="./assets/project-2/page-6.png" alt="Project 2 Page 6 Do and Don't Governance" loading="lazy" />
-              <figcaption class="slide-caption"><span>Do's &amp; Don'ts Governance</span><code>06 / 06</code></figcaption>
+            <figure class="slide-card" data-lightbox="./assets/project-2/page-6.png" data-caption="Alder &amp; Co. — Do's &amp; Don'ts">
+              <img src="./assets/project-2/page-6.png" alt="Do and Don't Governance" loading="lazy" />
+              <figcaption class="slide-caption"><span>Do's &amp; Don'ts</span><code>06 / 06</code></figcaption>
             </figure>
-          </div>
-        </div>
-
-        <!-- Project 03: Upgraded Clean Beauty Brand Pitch -->
-        <div class="project-block">
-          <div class="project-meta-strip">
-            <div>
-              <div class="eyebrow">Project 03 · Brand Pitch Deck Elevation</div>
-              <h3>Clean Beauty — Brand Story, Mission &amp; Impact Deck</h3>
-              <p>Elevated a consumer brand pitch deck to senior presentation standards: upgraded generic topic labels into takeaway headlines, deepened terracotta tiles to pass WCAG AA (6.96:1), tightened KPI captions for across-the-room legibility, and unified grid gutters.</p>
-            </div>
-            <div class="project-specs">
-              <div class="spec-item"><span>Role</span><strong>Presentation Designer</strong></div>
-              <div class="spec-item"><span>Upgrades</span><strong>Action Headlines + WCAG AA</strong></div>
-              <div class="spec-item"><span>Typography</span><strong>Tightened 14pt KPI Copy</strong></div>
-              <div class="spec-item"><span>Grid</span><strong>Uniform Gutters &amp; Radii</strong></div>
-            </div>
-          </div>
-
-          <div class="live-slides-stack">
-            <!-- Upgraded Slide 1: Our Story -->
-            <article class="live-slide">
-              <div class="live-slide-top">
-                <div>
-                  <div class="live-slide-eyebrow">
-                    Our Story <span class="wcag-badge">6.96:1 AA White/Terracotta</span>
-                  </div>
-                  <h4 class="live-slide-headline">Dermatologist-led clean beauty built around inclusive, skincare-first formulas.</h4>
-                </div>
-                <span class="live-slide-index">SLIDE 01 / 03</span>
-              </div>
-              <div class="beauty-bento">
-                <div class="bento-tile bento-terracotta">
-                  <div class="bento-tag">01 · Origin</div>
-                  <div>
-                    <h4>Founded in 2023</h4>
-                    <p>Launched to replace filler-heavy cosmetics with transparent, clean beauty essentials.</p>
-                  </div>
-                </div>
-                <div class="bento-tile bento-sand">
-                  <div class="bento-tag">02 · Formulation</div>
-                  <div>
-                    <h4>Dermatologist Crafted</h4>
-                    <p>Clinical skin-barrier actives paired with editorial pigment performance.</p>
-                  </div>
-                </div>
-                <div class="bento-tile bento-terracotta">
-                  <div class="bento-tag">03 · Range</div>
-                  <div>
-                    <h4>Inclusive Shades</h4>
-                    <p>Skincare-first makeup engineered across every undertone from day one.</p>
-                  </div>
-                </div>
-                <div class="bento-tile bento-ink">
-                  <div class="bento-tag">04 · Standard</div>
-                  <div>
-                    <h4>Climate-Conscious</h4>
-                    <p>100% vegan, cruelty-free, and certified plastic-neutral packaging.</p>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Upgraded Slide 2: Our Mission -->
-            <article class="live-slide">
-              <div class="live-slide-top">
-                <div>
-                  <div class="live-slide-eyebrow">
-                    Our Mission <span class="wcag-badge">11.73:1 AAA Ink/Cream</span>
-                  </div>
-                  <h4 class="live-slide-headline">Four non-negotiable standards guide every formula, shade, and supplier.</h4>
-                </div>
-                <span class="live-slide-index">SLIDE 02 / 03</span>
-              </div>
-              <div class="mission-split">
-                <div class="mission-quote-box">
-                  <div class="bento-tag">Mission Statement</div>
-                  <blockquote>“To empower every skin tone and type through gentle, effective, and expressive beauty.”</blockquote>
-                  <div style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">500K+ COMMUNITY REACH · 97% REPEAT SATISFACTION</div>
-                </div>
-                <div class="values-grid">
-                  <div class="value-card">
-                    <span class="value-badge">01</span>
-                    <h4>Inclusivity</h4>
-                    <p>Shade architecture tested across 40+ diverse undertones before launch.</p>
-                  </div>
-                  <div class="value-card">
-                    <span class="value-badge">02</span>
-                    <h4>Transparency</h4>
-                    <p>Full origin disclosure for every active ingredient and packaging resin.</p>
-                  </div>
-                  <div class="value-card">
-                    <span class="value-badge">03</span>
-                    <h4>Sustainability</h4>
-                    <p>Upcycled botanical extracts and refill-first aluminum compacts.</p>
-                  </div>
-                  <div class="value-card">
-                    <span class="value-badge">04</span>
-                    <h4>Skin-First Approach</h4>
-                    <p>Barrier-supportive hydration built directly into daily color cosmetics.</p>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Upgraded Slide 3: Our Impact -->
-            <article class="live-slide">
-              <div class="live-slide-top">
-                <div>
-                  <div class="live-slide-eyebrow">
-                    Our Impact <span class="wcag-badge">6.52:1 AA Terracotta/Cream</span>
-                  </div>
-                  <h4 class="live-slide-headline">75% sustainable sourcing and 250+ volunteers delivered measurable Year-1 impact.</h4>
-                </div>
-                <span class="live-slide-index">SLIDE 03 / 03</span>
-              </div>
-              <div class="impact-grid">
-                <div class="impact-card">
-                  <div class="impact-num">2025</div>
-                  <div class="impact-label">Education Funding</div>
-                  <p class="impact-desc">$1 per order donated to girls' education—$150K+ funded this year.</p>
-                </div>
-                <div class="impact-card">
-                  <div class="impact-num">75%</div>
-                  <div class="impact-label">Sustainable Inputs</div>
-                  <p class="impact-desc">Ingredients ethically sourced, including fair-trade shea and upcycled extracts.</p>
-                </div>
-                <div class="impact-card">
-                  <div class="impact-num">250+</div>
-                  <div class="impact-label">Coastal Cleanups</div>
-                  <p class="impact-desc">Volunteers removed over two tons of ocean-bound plastic debris.</p>
-                </div>
-                <div class="impact-card">
-                  <div class="impact-num">100</div>
-                  <div class="impact-label">Global Ambassadors</div>
-                  <p class="impact-desc">Creators across 15 countries sharing authentic stories and routines.</p>
-                </div>
-              </div>
-              <div class="impact-footnote">
-                <span><strong>Slide Craft Upgrade:</strong> Captions trimmed from 5 lines (~9pt) to 2 crisp lines (14pt) for instant executive legibility.</span>
-                <code>WCAG 2.1 AA+ VERIFIED</code>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Palette & Accessibility System -->
-    <section id="system">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow">03 / Brand System &amp; Accessibility</div>
-            <h2>Palette, Contrast &amp; Grid Specs</h2>
-          </div>
-          <p>Aaron's warm editorial palette calibrated to a 60 / 30 / 10 ratio with mathematically verified WCAG 2.1 AA and AAA contrast across every text pairing.</p>
-        </div>
-
-        <div class="palette-bar" aria-label="60 30 10 color usage budget">
-          <div class="bar-60">60% · Warm Cream &amp; Sand Canvas</div>
-          <div class="bar-30">30% · Olive-Charcoal Ink</div>
-          <div class="bar-10">10%</div>
-        </div>
-
-        <div class="swatches-grid">
-          <div class="swatch-card">
-            <div class="swatch-chip" style="background: #FFF7E4;">
-              <span class="wcag-always">11.73:1 AAA</span>
-            </div>
-            <div class="swatch-body">
-              <h4>Warm Cream</h4>
-              <div class="swatch-hex">#FFF7E4</div>
-              <div class="swatch-role">Primary canvas &amp; reading surface</div>
-            </div>
-          </div>
-
-          <div class="swatch-card">
-            <div class="swatch-chip" style="background: #F2D79F;">
-              <span class="wcag-always">8.94:1 AAA</span>
-            </div>
-            <div class="swatch-body">
-              <h4>Warm Sand</h4>
-              <div class="swatch-hex">#F2D79F</div>
-              <div class="swatch-role">Hero bands &amp; editorial callouts</div>
-            </div>
-          </div>
-
-          <div class="swatch-card">
-            <div class="swatch-chip" style="background: #373423;">
-              <span class="wcag-always" style="background: #FFF7E4; color: #373423;">11.73:1 AAA</span>
-            </div>
-            <div class="swatch-body">
-              <h4>Olive Charcoal</h4>
-              <div class="swatch-hex">#373423</div>
-              <div class="swatch-role">Sole primary ink (replaces #000)</div>
-            </div>
-          </div>
-
-          <div class="swatch-card">
-            <div class="swatch-chip" style="background: #5B553E;">
-              <span class="wcag-always" style="background: #FFF7E4; color: #373423;">6.99:1 AA</span>
-            </div>
-            <div class="swatch-body">
-              <h4>Muted Olive</h4>
-              <div class="swatch-hex">#5B553E</div>
-              <div class="swatch-role">Secondary body &amp; metadata</div>
-            </div>
-          </div>
-
-          <div class="swatch-card">
-            <div class="swatch-chip" style="background: #A4301B;">
-              <span class="wcag-always" style="background: #FFFFFF; color: #A4301B;">6.96:1 AA</span>
-            </div>
-            <div class="swatch-body">
-              <h4>Deep Terracotta</h4>
-              <div class="swatch-hex">#A4301B</div>
-              <div class="swatch-role">Primary accent, CTAs &amp; highlights</div>
-            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer id="contact">
     <div class="container footer-inner">
       <div>
-        <h2>Let's build clearer executive stories.</h2>
-        <p>Aaron — Senior Presentation &amp; Communication Designer · Phoenix, AZ</p>
+        <h2>Aaron</h2>
+        <p>Senior Presentation &amp; Communication Designer · Phoenix, AZ</p>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/brian-nunez/aaron-design-portfolio" target="_blank" rel="noopener">GitHub Portfolio Repo</a>
-        <a href="#top">Back to Top</a>
+        <a href="https://github.com/brian-nunez/aaron-design-portfolio" target="_blank" rel="noopener">GitHub</a>
+        <a href="#top">Top</a>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Slide preview">
     <div class="lightbox-inner">
       <img id="lightbox-img" src="" alt="" />
@@ -1461,32 +605,6 @@
   </div>
 
   <script>
-    const root = document.documentElement;
-    const btnGrid = document.getElementById('btn-grid');
-    const btnRadius = document.getElementById('btn-radius');
-    const btnWcag = document.getElementById('btn-wcag');
-
-    btnGrid.addEventListener('click', () => {
-      const on = root.dataset.grid === 'on';
-      root.dataset.grid = on ? 'off' : 'on';
-      btnGrid.setAttribute('aria-pressed', String(!on));
-      btnGrid.textContent = on ? 'Grid: Off' : 'Grid: On (12-Col)';
-    });
-
-    btnRadius.addEventListener('click', () => {
-      const soft = root.dataset.radius === '8';
-      root.dataset.radius = soft ? '0' : '8';
-      btnRadius.setAttribute('aria-pressed', String(!soft));
-      btnRadius.textContent = soft ? 'Corners: 0px' : 'Corners: 8px';
-    });
-
-    btnWcag.addEventListener('click', () => {
-      const on = root.dataset.wcag === 'on';
-      root.dataset.wcag = on ? 'off' : 'on';
-      btnWcag.setAttribute('aria-pressed', String(!on));
-      btnWcag.textContent = on ? 'WCAG: Off' : 'WCAG: On';
-    });
-
     const lightbox = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
     const lbCap = document.getElementById('lightbox-caption');
