@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build a 3-slide 16:9 PowerPoint case study: Organizational Chart Design."""
+"""Build a 3-slide 16:9 official Corporate Entity & Ownership Structure Chart."""
 
 from pathlib import Path
+from lxml import etree
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
-from lxml import etree
 
 OUT_DIR = Path("/home/brian/workspace/aaron/site/assets/org-chart")
 OUT_PPTX = OUT_DIR / "org-chart.pptx"
@@ -17,53 +17,63 @@ OUT_PPTX = OUT_DIR / "org-chart.pptx"
 SW = 13.333
 SH = 7.5
 
-# Fonts (installed Linux system fonts)
-FONT_SANS = "Noto Sans"
+# Installed Linux fonts
+FONT_SANS = "Liberation Sans"
 FONT_MONO = "JetBrainsMono NF"
 
-# Palette: Clean Architectural Slate & Teal
-CANVAS = RGBColor(0xF6, 0xF8, 0xF9)      # #F6F8F9
-WHITE = RGBColor(0xFF, 0xFF, 0xFF)       # #FFFFFF
-INK = RGBColor(0x18, 0x20, 0x26)         # #182026
-INK_PILL = RGBColor(0x2B, 0x37, 0x41)    # #2B3741
-SLATE = RGBColor(0x52, 0x60, 0x6D)       # #52606D
-SLATE_LIGHT = RGBColor(0x7B, 0x87, 0x94) # #7B8794
-TEAL = RGBColor(0x0F, 0x6D, 0x6E)        # #0F6D6E
-TEAL_DARK = RGBColor(0x0A, 0x52, 0x53)   # #0A5253
-TEAL_TINT = RGBColor(0xE6, 0xF2, 0xF2)   # #E6F2F2
-AMBER = RGBColor(0xB4, 0x53, 0x09)       # #B45309
-AMBER_TINT = RGBColor(0xFD, 0xF5, 0xEC)  # #FDF5EC
-HAIRLINE = RGBColor(0xD5, 0xDC, 0xE0)    # #D5DCE0
-PANEL_ALT = RGBColor(0xF0, 0xF3, 0xF5)   # #F0F3F5
-SOFT_TEXT = RGBColor(0xD8, 0xE1, 0xE6)   # #D8E1E6
-TEAL_SUB = RGBColor(0xD3, 0xEA, 0xEA)    # #D3EAEA
+# Official Legal / Corporate Structure Palette
+WHITE = RGBColor(0xFF, 0xFF, 0xFF)          # #FFFFFF
+CANVAS = RGBColor(0xF7, 0xF8, 0xFA)         # #F7F8FA
+PANEL_BG = RGBColor(0xF1, 0xF4, 0xF8)       # #F1F4F8
 
-# Intentionally clashing fills ONLY for Slide 2 "BEFORE" bad SmartArt mockup
-BAD_BLUE = RGBColor(0x2E, 0x75, 0xB6)
-BAD_GREEN = RGBColor(0x70, 0xAD, 0x47)
-BAD_ORANGE = RGBColor(0xED, 0x7D, 0x31)
-BAD_PURPLE = RGBColor(0x70, 0x30, 0xA0)
-BAD_YELLOW = RGBColor(0xFF, 0xC0, 0x00)
-BAD_PINK = RGBColor(0xD9, 0x4A, 0x6A)
-BAD_CYAN = RGBColor(0x00, 0xB0, 0xF0)
-BAD_GRAY = RGBColor(0xA5, 0xA5, 0xA5)
-BAD_RED = RGBColor(0xC0, 0x00, 0x00)
+INK = RGBColor(0x1A, 0x20, 0x2C)            # #1A202C
+MUTED = RGBColor(0x4A, 0x55, 0x68)          # #4A5568
+MUTED_LIGHT = RGBColor(0x71, 0x80, 0x96)    # #718096
+LINE_DARK = RGBColor(0x2D, 0x37, 0x48)      # #2D3748
+RULE = RGBColor(0xCB, 0xD5, 0xE0)           # #CBD5E0
+RULE_LIGHT = RGBColor(0xE2, 0xE8, 0xF0)     # #E2E8F0
+
+# Standard Entity Type Colors
+NAVY = RGBColor(0x1E, 0x2D, 0x40)           # Corporation
+NAVY_SOFT = RGBColor(0xEC, 0xF0, 0xF5)
+NAVY_BORDER = RGBColor(0x1E, 0x2D, 0x40)
+NAVY_SUB = RGBColor(0xCB, 0xD5, 0xE0)
+
+TEAL = RGBColor(0x2C, 0x5F, 0x6E)           # LLC
+TEAL_SOFT = RGBColor(0xEB, 0xF3, 0xF5)
+TEAL_TEXT_LIGHT = RGBColor(0xD3, 0xE6, 0xEC)
+
+BRONZE = RGBColor(0x7A, 0x54, 0x2E)         # Limited Partnership (LP)
+BRONZE_DARK = RGBColor(0x5C, 0x3E, 0x20)
+BRONZE_SOFT = RGBColor(0xF7, 0xF1, 0xEA)
+BRONZE_LIGHT = RGBColor(0xF1, 0xE3, 0xD3)
+
+PLUM = RGBColor(0x6B, 0x2D, 0x46)           # Joint Venture / Trust (JV)
+PLUM_DARK = RGBColor(0x4E, 0x1E, 0x32)
+PLUM_SOFT = RGBColor(0xF6, 0xEC, 0xF0)
+PLUM_LIGHT = RGBColor(0xEE, 0xD7, 0xE0)
+
+# Faint decorative line for cover motif
+MOTIF_LINE = RGBColor(0xD8, 0xE0, 0xE9)
+MOTIF_FILL = RGBColor(0xEF, 0xF2, 0xF6)
 
 
 def strip_shadow(shape):
-    """Force zero drop shadow in PowerPoint and LibreOffice."""
+    """Ensure zero drop shadows, glows, or theme effectRefs on any shape."""
     shape.shadow.inherit = False
     el = shape._element
-    spPr = el.find(qn("p:spPr"))
-    if spPr is not None:
-        for old in spPr.findall(qn("a:effectLst")):
-            spPr.remove(old)
-        etree.SubElement(spPr, qn("a:effectLst"))
     style = el.find(qn("p:style"))
     if style is not None:
         eff_ref = style.find(qn("a:effectRef"))
         if eff_ref is not None:
             eff_ref.set("idx", "0")
+    sp_pr = el.find(qn("p:spPr"))
+    if sp_pr is not None:
+        for tag in ("a:effectLst", "a:effectDag"):
+            old = sp_pr.find(qn(tag))
+            if old is not None:
+                sp_pr.remove(old)
+        etree.SubElement(sp_pr, qn("a:effectLst"))
 
 
 def set_slide_bg(slide, color):
@@ -73,849 +83,1553 @@ def set_slide_bg(slide, color):
     fill.fore_color.rgb = color
 
 
-def add_rect(
-    slide, x, y, w, h, fill=None, line_color=None, line_pt=0.75,
-    rounded=False, radius=0.04, dashed=False,
-):
-    shape_type = MSO_SHAPE.ROUNDED_RECTANGLE if rounded else MSO_SHAPE.RECTANGLE
-    s = slide.shapes.add_shape(shape_type, Inches(x), Inches(y), Inches(w), Inches(h))
-    if rounded:
-        s.adjustments[0] = radius
+def add_rect(slide, x, y, w, h, fill=None, line_color=None, line_pt=0.0):
+    shp = slide.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h)
+    )
     if fill is not None:
-        s.fill.solid()
-        s.fill.fore_color.rgb = fill
+        shp.fill.solid()
+        shp.fill.fore_color.rgb = fill
     else:
-        s.fill.background()
-    if line_color is not None:
-        s.line.color.rgb = line_color
-        s.line.width = Pt(line_pt)
-        if dashed:
-            ln = s._element.find(qn("p:spPr")).find(qn("a:ln"))
-            if ln is not None:
-                for old in ln.findall(qn("a:prstDash")):
-                    ln.remove(old)
-                pd = etree.SubElement(ln, qn("a:prstDash"))
-                pd.set("val", "dash")
+        shp.fill.background()
+    if line_color is not None and line_pt > 0:
+        shp.line.color.rgb = line_color
+        shp.line.width = Pt(line_pt)
     else:
-        s.line.fill.background()
-    strip_shadow(s)
-    return s
+        shp.line.fill.background()
+    strip_shadow(shp)
+    return shp
 
 
-def add_oval(slide, x, y, w, h, fill=None, line_color=None, line_pt=0.75):
-    s = slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x), Inches(y), Inches(w), Inches(h))
+def add_rounded(slide, x, y, w, h, fill=None, line_color=None, line_pt=0.0, radius=0.18):
+    shp = slide.shapes.add_shape(
+        MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h)
+    )
+    try:
+        shp.adjustments[0] = radius
+    except Exception:
+        pass
     if fill is not None:
-        s.fill.solid()
-        s.fill.fore_color.rgb = fill
+        shp.fill.solid()
+        shp.fill.fore_color.rgb = fill
     else:
-        s.fill.background()
-    if line_color is not None:
-        s.line.color.rgb = line_color
-        s.line.width = Pt(line_pt)
+        shp.fill.background()
+    if line_color is not None and line_pt > 0:
+        shp.line.color.rgb = line_color
+        shp.line.width = Pt(line_pt)
     else:
-        s.line.fill.background()
-    strip_shadow(s)
-    return s
+        shp.line.fill.background()
+    strip_shadow(shp)
+    return shp
 
 
-def add_line(slide, x1, y1, x2, y2, color=INK, pt=1.5, dashed=False):
-    c = slide.shapes.add_connector(
+def add_pill(slide, x, y, w, h, fill=None, line_color=None, line_pt=0.0):
+    """Pill / stadium shape for LLC entities and ownership percentage tags."""
+    return add_rounded(slide, x, y, w, h, fill=fill, line_color=line_color, line_pt=line_pt, radius=0.5)
+
+
+def add_triangle(slide, x, y, w, h, fill=None, line_color=None, line_pt=0.0):
+    shp = slide.shapes.add_shape(
+        MSO_SHAPE.ISOSCELES_TRIANGLE, Inches(x), Inches(y), Inches(w), Inches(h)
+    )
+    if fill is not None:
+        shp.fill.solid()
+        shp.fill.fore_color.rgb = fill
+    else:
+        shp.fill.background()
+    if line_color is not None and line_pt > 0:
+        shp.line.color.rgb = line_color
+        shp.line.width = Pt(line_pt)
+    else:
+        shp.line.fill.background()
+    strip_shadow(shp)
+    return shp
+
+
+def add_hexagon(slide, x, y, w, h, fill=None, line_color=None, line_pt=0.0, adj=0.14):
+    shp = slide.shapes.add_shape(
+        MSO_SHAPE.HEXAGON, Inches(x), Inches(y), Inches(w), Inches(h)
+    )
+    try:
+        shp.adjustments[0] = adj
+    except Exception:
+        pass
+    if fill is not None:
+        shp.fill.solid()
+        shp.fill.fore_color.rgb = fill
+    else:
+        shp.fill.background()
+    if line_color is not None and line_pt > 0:
+        shp.line.color.rgb = line_color
+        shp.line.width = Pt(line_pt)
+    else:
+        shp.line.fill.background()
+    strip_shadow(shp)
+    return shp
+
+
+def add_line(slide, x1, y1, x2, y2, color=LINE_DARK, pt=1.4, dash=None):
+    conn = slide.shapes.add_connector(
         MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2)
     )
-    c.line.color.rgb = color
-    c.line.width = Pt(pt)
-    if dashed:
-        ln = c._element.find(qn("p:spPr")).find(qn("a:ln"))
+    conn.line.color.rgb = color
+    conn.line.width = Pt(pt)
+    if dash:
+        ln = conn._element.find(f".//{qn('a:ln')}")
         if ln is not None:
-            for old in ln.findall(qn("a:prstDash")):
-                ln.remove(old)
-            pd = etree.SubElement(ln, qn("a:prstDash"))
-            pd.set("val", "dash")
-    strip_shadow(c)
-    return c
+            prst = etree.SubElement(ln, qn("a:prstDash"))
+            prst.set("val", dash)
+    strip_shadow(conn)
+    return conn
 
 
-def add_hline_bar(slide, x, y, length, thickness_pt=1.5, color=INK):
-    t = thickness_pt / 72.0
-    return add_rect(slide, x, y - t / 2.0, length, t, fill=color)
-
-
-def add_vline_bar(slide, x, y, length, thickness_pt=1.5, color=INK):
-    t = thickness_pt / 72.0
-    return add_rect(slide, x - t / 2.0, y, t, length, fill=color)
-
-
-def add_textbox(
-    slide, x, y, w, h, text, font=FONT_SANS, size=12, color=INK,
-    bold=False, italic=False, align=PP_ALIGN.LEFT, valign=MSO_ANCHOR.TOP,
-    line_spacing=1.15, space_after=0, margin_lr=0.0, margin_tb=0.0,
-):
-    tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
-    tf = tb.text_frame
+def set_text_runs(tf, paragraphs, anchor=MSO_ANCHOR.MIDDLE, margins=(0.04, 0.04, 0.02, 0.02)):
+    """Configure a text frame with structured paragraphs and zero extra spacing."""
     tf.word_wrap = True
-    tf.vertical_anchor = valign
-    tf.margin_left = Inches(margin_lr)
-    tf.margin_right = Inches(margin_lr)
-    tf.margin_top = Inches(margin_tb)
-    tf.margin_bottom = Inches(margin_tb)
-    lines = text.split("\n")
-    for idx, line in enumerate(lines):
-        p = tf.paragraphs[0] if idx == 0 else tf.add_paragraph()
-        p.alignment = align
-        p.line_spacing = line_spacing
-        p.space_after = Pt(space_after)
-        run = p.add_run()
-        run.text = line
-        run.font.name = font
-        run.font.size = Pt(size)
-        run.font.bold = bold
-        run.font.italic = italic
-        run.font.color.rgb = color
+    tf.vertical_anchor = anchor
+    tf.margin_left = Inches(margins[0])
+    tf.margin_right = Inches(margins[1])
+    tf.margin_top = Inches(margins[2])
+    tf.margin_bottom = Inches(margins[3])
+    for i, pdata in enumerate(paragraphs):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment = pdata.get("align", PP_ALIGN.CENTER)
+        p.space_before = Pt(pdata.get("space_before", 0))
+        p.space_after = Pt(pdata.get("space_after", 0))
+        if "line_spacing" in pdata:
+            p.line_spacing = pdata["line_spacing"]
+        for run_spec in pdata["runs"]:
+            r = p.add_run()
+            r.text = run_spec["text"]
+            r.font.name = run_spec.get("font", FONT_SANS)
+            r.font.size = Pt(run_spec.get("size", 10))
+            r.font.bold = run_spec.get("bold", False)
+            r.font.italic = run_spec.get("italic", False)
+            r.font.color.rgb = run_spec.get("color", INK)
+
+
+def add_textbox(slide, x, y, w, h, paragraphs, anchor=MSO_ANCHOR.TOP, margins=(0, 0, 0, 0)):
+    tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    set_text_runs(tb.text_frame, paragraphs, anchor=anchor, margins=margins)
     strip_shadow(tb)
     return tb
 
 
-def add_pill(
-    slide, x, y, w, h, text, fill=TEAL_TINT, text_color=TEAL,
-    border_color=None, border_pt=0.6, font_size=7.0, bold=False,
-):
-    rect = add_rect(
-        slide, x, y, w, h, fill=fill, line_color=border_color,
-        line_pt=border_pt, rounded=True, radius=0.22,
+def add_ownership_pill(slide, cx, cy, label, w=0.58, h=0.23, border=LINE_DARK, text_color=INK):
+    """Crisp white pill centered on (cx, cy) displaying exact ownership %."""
+    shp = add_pill(
+        slide, cx - w / 2, cy - h / 2, w, h, fill=WHITE, line_color=border, line_pt=1.0
+    )
+    set_text_runs(
+        shp.text_frame,
+        [
+            {
+                "align": PP_ALIGN.CENTER,
+                "runs": [
+                    {
+                        "text": label,
+                        "font": FONT_MONO,
+                        "size": 7.5,
+                        "bold": True,
+                        "color": text_color,
+                    }
+                ],
+            }
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
+        margins=(0.02, 0.02, 0.0, 0.0),
+    )
+    return shp
+
+
+def set_cell_border(cell, side, color_hex="CBD5E0", width_emu=6350):
+    """Apply clean thin border to a single table cell edge."""
+    tc = cell._tc
+    tcPr = tc.get_or_add_tcPr()
+    tag = f"a:ln{side}"
+    old = tcPr.find(qn(tag))
+    if old is not None:
+        tcPr.remove(old)
+    ln = etree.SubElement(tcPr, qn(tag))
+    ln.set("w", str(width_emu))
+    ln.set("cap", "flat")
+    ln.set("cmpd", "sng")
+    ln.set("algn", "ctr")
+    solidFill = etree.SubElement(ln, qn("a:solidFill"))
+    srgbClr = etree.SubElement(solidFill, qn("a:srgbClr"))
+    srgbClr.set("val", color_hex)
+
+
+def clear_cell_side_borders(cell, sides=("L", "R", "T")):
+    tc = cell._tc
+    tcPr = tc.get_or_add_tcPr()
+    for side in sides:
+        tag = f"a:ln{side}"
+        old = tcPr.find(qn(tag))
+        if old is not None:
+            tcPr.remove(old)
+        ln = etree.SubElement(tcPr, qn(tag))
+        ln.set("w", "0")
+        etree.SubElement(ln, qn("a:noFill"))
+
+
+def add_footer(slide, page_num, total=3):
+    add_line(slide, 0.50, 7.14, SW - 0.50, 7.14, color=RULE_LIGHT, pt=0.75)
+    add_textbox(
+        slide,
+        0.50,
+        7.19,
+        8.5,
+        0.22,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {
+                        "text": "ALDERWOOD GLOBAL HOLDINGS, INC.  ·  ILLUSTRATIVE CORPORATE STRUCTURE CHART  ·  Q4 2026",
+                        "font": FONT_MONO,
+                        "size": 6.5,
+                        "color": MUTED_LIGHT,
+                    }
+                ],
+            }
+        ],
     )
     add_textbox(
-        slide, x, y, w, h, text, font=FONT_MONO, size=font_size,
-        color=text_color, bold=bold, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE,
-    )
-    return rect
-
-
-def add_header(slide, eyebrow, headline):
-    # Subtle full-width top teal bar
-    add_rect(slide, 0, 0, SW, 0.055, fill=TEAL)
-    add_rect(slide, 0.65, 0.37, 0.08, 0.08, fill=TEAL)
-    add_textbox(
-        slide, 0.80, 0.31, 6.0, 0.22, eyebrow,
-        font=FONT_MONO, size=8.0, color=TEAL, bold=True, valign=MSO_ANCHOR.MIDDLE,
-    )
-    add_textbox(
-        slide, 0.65, 0.54, 12.03, 0.52, headline,
-        font=FONT_SANS, size=23.5, color=INK, bold=True, valign=MSO_ANCHOR.MIDDLE,
-    )
-    add_rect(slide, 0.65, 1.15, 12.033, 0.012, fill=HAIRLINE)
-
-
-def add_footer(slide, page_str):
-    add_rect(slide, 0.65, 6.99, 12.033, 0.01, fill=HAIRLINE)
-    add_textbox(
-        slide, 0.65, 7.06, 8.0, 0.26,
-        "NORTHSTAR HOLDINGS  ·  ORGANIZATIONAL ARCHITECTURE",
-        font=FONT_MONO, size=7.2, color=SLATE_LIGHT, valign=MSO_ANCHOR.MIDDLE,
-    )
-    add_textbox(
-        slide, 11.4, 7.06, 1.283, 0.26,
-        page_str, font=FONT_MONO, size=7.5, color=SLATE,
-        bold=True, align=PP_ALIGN.RIGHT, valign=MSO_ANCHOR.MIDDLE,
+        slide,
+        SW - 1.50,
+        7.19,
+        1.00,
+        0.22,
+        [
+            {
+                "align": PP_ALIGN.RIGHT,
+                "runs": [
+                    {
+                        "text": f"{page_num} / {total}",
+                        "font": FONT_MONO,
+                        "size": 6.5,
+                        "bold": True,
+                        "color": MUTED,
+                    }
+                ],
+            }
+        ],
     )
 
 
+# ---------------------------------------------------------------------------
+# SLIDE 1 — Cover & Entity Structure Summary
+# ---------------------------------------------------------------------------
 def build_slide_1(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, CANVAS)
 
-    # Top accent bar
-    add_rect(slide, 0, 0, SW, 0.07, fill=TEAL)
+    # Full-height Deep Navy left architectural bar
+    add_rect(slide, 0.0, 0.0, 0.16, SH, fill=NAVY)
+    # Subtle top hairline
+    add_rect(slide, 0.16, 0.0, SW - 0.16, 0.05, fill=TEAL)
 
-    # Left editorial block
-    add_rect(slide, 0.65, 1.20, 0.10, 0.10, fill=TEAL)
+    # Subtle architectural mini-chart watermark motif on the right side
+    mx = 9.15
+    add_line(slide, mx + 1.65, 1.55, mx + 1.65, 2.15, color=MOTIF_LINE, pt=1.1)
+    add_line(slide, mx + 0.50, 2.15, mx + 2.80, 2.15, color=MOTIF_LINE, pt=1.1)
+    add_line(slide, mx + 0.50, 2.15, mx + 0.50, 2.55, color=MOTIF_LINE, pt=1.1)
+    add_line(slide, mx + 1.65, 2.15, mx + 1.65, 2.55, color=MOTIF_LINE, pt=1.1)
+    add_line(slide, mx + 2.80, 2.15, mx + 2.80, 2.55, color=MOTIF_LINE, pt=1.1)
+
+    # Motif row 1 (Rect)
+    add_rect(slide, mx + 0.85, 1.00, 1.60, 0.55, fill=MOTIF_FILL, line_color=MOTIF_LINE, line_pt=1.2)
+    # Motif row 2 (Rect, Triangle, Rect)
+    add_rect(slide, mx + 0.00, 2.55, 1.00, 0.45, fill=MOTIF_FILL, line_color=MOTIF_LINE, line_pt=1.1)
+    add_triangle(slide, mx + 1.15, 2.50, 1.00, 0.62, fill=MOTIF_FILL, line_color=MOTIF_LINE, line_pt=1.1)
+    add_rect(slide, mx + 2.30, 2.55, 1.00, 0.45, fill=MOTIF_FILL, line_color=MOTIF_LINE, line_pt=1.1)
+
+    # Motif spines & row 3 shapes (Pill, Hex, Rect)
+    add_line(slide, mx + 0.16, 3.00, mx + 0.16, 4.10, color=MOTIF_LINE, pt=1.0)
+    add_line(slide, mx + 0.16, 3.45, mx + 0.34, 3.45, color=MOTIF_LINE, pt=1.0)
+    add_line(slide, mx + 0.16, 4.10, mx + 0.34, 4.10, color=MOTIF_LINE, pt=1.0)
+    add_pill(slide, mx + 0.34, 3.25, 0.72, 0.40, fill=MOTIF_FILL, line_color=MOTIF_LINE, line_pt=1.0)
+    add_pill(slide, mx + 0.34, 3.90, 0.72, 0.40, fill=MOTIF_FILL, line_color=MOTIF_LINE, line_pt=1.0)
+
+    add_line(slide, mx + 1.32, 3.12, mx + 1.32, 4.10, color=MOTIF_LINE, pt=1.0)
+    add_line(slide, mx + 1.32, 3.45, mx + 1.48, 3.45, color=MOTIF_LINE, pt=1.0)
+    add_line(slide, mx + 1.32, 4.10, mx + 1.48, 4.10, color=MOTIF_LINE, pt=1.0)
+    add_hexagon(slide, mx + 1.48, 3.25, 0.72, 0.40, fill=MOTIF_FILL, line_color=MOTIF_LINE, line_pt=1.0)
+    add_pill(slide, mx + 1.48, 3.90, 0.72, 0.40, fill=MOTIF_FILL, line_color=MOTIF_LINE, line_pt=1.0)
+
+    add_line(slide, mx + 2.46, 3.00, mx + 2.46, 4.10, color=MOTIF_LINE, pt=1.0)
+    add_line(slide, mx + 2.46, 3.45, mx + 2.62, 3.45, color=MOTIF_LINE, pt=1.0)
+    add_line(slide, mx + 2.46, 4.10, mx + 2.62, 4.10, color=MOTIF_LINE, pt=1.0)
+    add_rect(slide, mx + 2.62, 3.25, 0.72, 0.40, fill=MOTIF_FILL, line_color=MOTIF_LINE, line_pt=1.0)
+    add_pill(slide, mx + 2.62, 3.90, 0.72, 0.40, fill=MOTIF_FILL, line_color=MOTIF_LINE, line_pt=1.0)
+
+    # Tiny motif label
     add_textbox(
-        slide, 0.84, 1.13, 6.8, 0.24,
-        "NORTHSTAR HOLDINGS  ·  ORGANIZATIONAL ARCHITECTURE",
-        font=FONT_MONO, size=8.5, color=TEAL, bold=True, valign=MSO_ANCHOR.MIDDLE,
+        slide,
+        mx + 0.00,
+        4.48,
+        3.35,
+        0.25,
+        [
+            {
+                "align": PP_ALIGN.CENTER,
+                "runs": [
+                    {
+                        "text": "SCHEMATIC  ·  CORP  ·  LLC  ·  LP  ·  JV",
+                        "font": FONT_MONO,
+                        "size": 6.5,
+                        "color": MUTED_LIGHT,
+                    }
+                ],
+            }
+        ],
     )
 
+    # Cover eyebrow
     add_textbox(
-        slide, 0.65, 1.56, 7.10, 1.98,
-        "Designing Clear\nOrganizational Charts for\nPost-Merger Leadership",
-        font=FONT_SANS, size=34.0, color=INK, bold=True, line_spacing=1.10,
+        slide,
+        0.85,
+        1.15,
+        7.8,
+        0.30,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {
+                        "text": "ALDERWOOD GLOBAL HOLDINGS, INC. · CORPORATE STRUCTURE",
+                        "font": FONT_MONO,
+                        "size": 9.5,
+                        "bold": True,
+                        "color": TEAL,
+                    }
+                ],
+            }
+        ],
     )
 
-    # Short crisp divider rule
-    add_rect(slide, 0.65, 3.74, 0.85, 0.045, fill=TEAL)
-
+    # Main Title
     add_textbox(
-        slide, 0.65, 4.02, 6.75, 0.90,
-        "Turning complex reporting lines and matrix accountability\ninto an immediately scannable executive hierarchy.",
-        font=FONT_SANS, size=14.8, color=SLATE, line_spacing=1.35,
+        slide,
+        0.85,
+        1.62,
+        7.8,
+        1.65,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "line_spacing": 1.08,
+                "runs": [
+                    {
+                        "text": "Global Legal Entity &\nOwnership Structure Chart",
+                        "font": FONT_SANS,
+                        "size": 38,
+                        "bold": True,
+                        "color": INK,
+                    }
+                ],
+            }
+        ],
     )
 
+    # Accent bar below title
+    add_rect(slide, 0.85, 3.38, 1.35, 0.055, fill=NAVY)
+    add_rect(slide, 2.26, 3.38, 0.42, 0.055, fill=BRONZE)
+
+    # Subtitle
     add_textbox(
-        slide, 0.65, 4.96, 6.8, 0.28,
-        "PRESENTATION DESIGN CASE STUDY   ·   EXECUTIVE BRIEFING SYSTEM",
-        font=FONT_MONO, size=7.6, color=SLATE_LIGHT,
+        slide,
+        0.85,
+        3.68,
+        7.45,
+        0.95,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "line_spacing": 1.35,
+                "runs": [
+                    {
+                        "text": "Official pre-closing corporate ownership diagram across parent, regional holding companies, operating LLCs, limited partnerships, and joint ventures.",
+                        "font": FONT_SANS,
+                        "size": 14.5,
+                        "color": MUTED,
+                    }
+                ],
+            }
+        ],
     )
 
-    # Right minimalist architectural cover graphic (flat abstract 3-tier org motif)
-    px, py, pw, ph = 8.20, 1.14, 4.48, 3.92
-    add_rect(slide, px, py, pw, ph, fill=WHITE, line_color=HAIRLINE, line_pt=0.85)
-    add_rect(slide, px, py, pw, 0.05, fill=INK)
+    # Metadata stamp
     add_textbox(
-        slide, px + 0.26, py + 0.20, 3.2, 0.22,
-        "HIERARCHY BLUEPRINT · 3 TIERS",
-        font=FONT_MONO, size=7.0, color=SLATE_LIGHT,
+        slide,
+        0.85,
+        4.68,
+        7.4,
+        0.28,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {
+                        "text": "PRE-CLOSING BINDER   ·   AS OF Q4 2026   ·   EXHIBIT A",
+                        "font": FONT_MONO,
+                        "size": 8.0,
+                        "color": MUTED_LIGHT,
+                    }
+                ],
+            }
+        ],
     )
-    add_pill(
-        slide, px + pw - 0.94, py + 0.17, 0.68, 0.24,
-        "16 : 9", fill=TEAL_TINT, text_color=TEAL, font_size=6.5, bold=True,
-    )
 
-    # Minimalist diagram inside cover frame
-    cx = px + pw / 2.0  # 10.44
-    # Tier 1 node
-    t1_w, t1_h, t1_y = 1.46, 0.50, py + 0.72
-    t1_x = cx - t1_w / 2.0 - 0.42
-    add_rect(slide, t1_x, t1_y, t1_w, t1_h, fill=INK)
-    add_rect(slide, t1_x + 0.16, t1_y + 0.16, 0.66, 0.06, fill=WHITE)
-    add_rect(slide, t1_x + 0.16, t1_y + 0.28, 0.98, 0.045, fill=SLATE_LIGHT)
+    # Bottom 3-Metric Strip (inside crisp white card)
+    strip_x = 0.85
+    strip_y = 5.45
+    strip_w = SW - 1.70
+    strip_h = 1.28
+    add_rect(slide, strip_x, strip_y, strip_w, strip_h, fill=WHITE, line_color=RULE, line_pt=1.0)
+    add_rect(slide, strip_x, strip_y, strip_w, 0.045, fill=NAVY)
 
-    # Advisory dotted-line mini node
-    adv_x, adv_y, adv_w, adv_h = t1_x + t1_w + 0.42, t1_y + 0.04, 1.06, 0.42
-    add_line(
-        slide, t1_x + t1_w, t1_y + t1_h / 2.0, adv_x, adv_y + adv_h / 2.0,
-        color=AMBER, pt=1.35, dashed=True,
-    )
-    add_rect(
-        slide, adv_x, adv_y, adv_w, adv_h,
-        fill=AMBER_TINT, line_color=AMBER, line_pt=0.9, dashed=True,
-    )
-    add_rect(slide, adv_x + 0.14, adv_y + 0.14, 0.56, 0.05, fill=AMBER)
-    add_rect(slide, adv_x + 0.14, adv_y + 0.25, 0.74, 0.04, fill=SLATE_LIGHT)
-
-    # Trunk from T1 to T2 rail
-    t1_cx = t1_x + t1_w / 2.0
-    t2_y = t1_y + t1_h + 0.50
-    rail_y = t1_y + t1_h + 0.26
-    add_vline_bar(slide, t1_cx, t1_y + t1_h, rail_y - (t1_y + t1_h), 1.5, INK)
-
-    # 3 Tier 2 nodes
-    t2_w, t2_h, gap = 1.14, 0.46, 0.24
-    start_x = cx - (3 * t2_w + 2 * gap) / 2.0
-    t2_centers = [start_x + i * (t2_w + gap) + t2_w / 2.0 for i in range(3)]
-    add_hline_bar(slide, t2_centers[0], rail_y, t2_centers[-1] - t2_centers[0], 1.5, INK)
-
-    for i in range(3):
-        nx = start_x + i * (t2_w + gap)
-        ncx = t2_centers[i]
-        add_vline_bar(slide, ncx, rail_y, t2_y - rail_y, 1.5, INK)
-        add_rect(slide, nx, t2_y, t2_w, t2_h, fill=TEAL)
-        add_rect(slide, nx + 0.14, t2_y + 0.14, 0.62, 0.055, fill=WHITE)
-        add_rect(slide, nx + 0.14, t2_y + 0.26, 0.44, 0.045, fill=TEAL_SUB)
-
-        # 2 Tier 3 stacked mini cards with left spine
-        spine_x = nx + 0.11
-        t3_w, t3_h = t2_w - 0.22, 0.38
-        t3_y1 = t2_y + t2_h + 0.22
-        t3_y2 = t3_y1 + t3_h + 0.14
-        add_vline_bar(slide, spine_x, t2_y + t2_h, (t3_y2 + t3_h / 2.0) - (t2_y + t2_h), 1.2, SLATE)
-        for ty in (t3_y1, t3_y2):
-            add_hline_bar(slide, spine_x, ty + t3_h / 2.0, 0.11, 1.2, SLATE)
-            add_rect(slide, nx + 0.22, ty, t3_w, t3_h, fill=WHITE, line_color=HAIRLINE, line_pt=0.75)
-            add_rect(slide, nx + 0.22, ty, 0.045, t3_h, fill=TEAL)
-            add_rect(slide, nx + 0.35, ty + 0.12, 0.48, 0.045, fill=INK)
-            add_rect(slide, nx + 0.35, ty + 0.22, 0.32, 0.035, fill=SLATE_LIGHT)
-
-    # Subtle bottom legend inside cover blueprint frame
-    add_rect(slide, px + 0.26, py + ph - 0.50, pw - 0.52, 0.01, fill=HAIRLINE)
-    add_rect(slide, px + 0.26, py + ph - 0.30, 0.14, 0.09, fill=INK)
-    add_textbox(slide, px + 0.45, py + ph - 0.35, 0.65, 0.19, "TIER 1", font=FONT_MONO, size=6.2, color=SLATE, valign=MSO_ANCHOR.MIDDLE)
-    add_rect(slide, px + 1.18, py + ph - 0.30, 0.14, 0.09, fill=TEAL)
-    add_textbox(slide, px + 1.37, py + ph - 0.35, 0.65, 0.19, "TIER 2", font=FONT_MONO, size=6.2, color=SLATE, valign=MSO_ANCHOR.MIDDLE)
-    add_rect(slide, px + 2.10, py + ph - 0.30, 0.14, 0.09, fill=WHITE, line_color=HAIRLINE, line_pt=0.75)
-    add_textbox(slide, px + 2.29, py + ph - 0.35, 0.65, 0.19, "TIER 3", font=FONT_MONO, size=6.2, color=SLATE, valign=MSO_ANCHOR.MIDDLE)
-    add_line(slide, px + 3.04, py + ph - 0.255, px + 3.32, py + ph - 0.255, color=AMBER, pt=1.2, dashed=True)
-    add_textbox(slide, px + 3.38, py + ph - 0.35, 0.85, 0.19, "ADVISORY", font=FONT_MONO, size=6.2, color=AMBER, valign=MSO_ANCHOR.MIDDLE)
-
-    # Bottom 3-KPI strip
-    kx, ky, kw, kh = 0.65, 5.56, 12.033, 1.24
-    add_rect(slide, kx, ky, kw, kh, fill=WHITE, line_color=HAIRLINE, line_pt=0.85)
-    add_rect(slide, kx, ky, kw, 0.045, fill=INK)
-
-    kpis = [
-        ("420", "Team Members Mapped", "FULL POST-MERGER ROSTER", INK),
-        ("3 Tiers", "Clear Reporting Depth", "SCANNABLE AT A GLANCE", TEAL),
-        ("4 Divisions", "Unified Post-Merger", "SINGLE GOVERNANCE MODEL", INK),
+    metrics = [
+        ("11 Entities", "Parent, Holdings & Ops", NAVY),
+        ("4 Entity Types", "Corp · LLC · LP · JV", TEAL),
+        ("3 Jurisdictions", "US (DE) · UK · Germany", BRONZE),
     ]
-    col_w = kw / 3.0
-    for i, (num, label, sub, num_color) in enumerate(kpis):
-        cx_i = kx + i * col_w
+    col_w = strip_w / 3
+    for i, (value, caption, accent) in enumerate(metrics):
+        cx = strip_x + i * col_w
         if i > 0:
-            add_rect(slide, cx_i, ky + 0.24, 0.012, kh - 0.44, fill=HAIRLINE)
+            add_line(slide, cx, strip_y + 0.24, cx, strip_y + strip_h - 0.22, color=RULE_LIGHT, pt=1.0)
+        add_rect(slide, cx + 0.42, strip_y + 0.30, 0.055, 0.68, fill=accent)
         add_textbox(
-            slide, cx_i + 0.42, ky + 0.18, col_w - 0.6, 0.56,
-            num, font=FONT_SANS, size=31.0, color=num_color, bold=True, valign=MSO_ANCHOR.MIDDLE,
+            slide,
+            cx + 0.62,
+            strip_y + 0.26,
+            col_w - 0.85,
+            0.46,
+            [
+                {
+                    "align": PP_ALIGN.LEFT,
+                    "runs": [
+                        {
+                            "text": value,
+                            "font": FONT_SANS,
+                            "size": 22,
+                            "bold": True,
+                            "color": INK,
+                        }
+                    ],
+                }
+            ],
         )
         add_textbox(
-            slide, cx_i + 0.42, ky + 0.72, col_w - 0.6, 0.24,
-            label, font=FONT_SANS, size=11.0, color=SLATE, bold=False,
-        )
-        add_textbox(
-            slide, cx_i + 0.42, ky + 0.94, col_w - 0.6, 0.20,
-            sub, font=FONT_MONO, size=6.8, color=SLATE_LIGHT,
-        )
-
-    add_footer(slide, "01 / 03")
-
-
-def draw_bad_smartart(slide, bx, by, bw, bh):
-    """Realistic intentionally cluttered default SmartArt org chart."""
-    # Inner framed canvas to keep messy diagram neatly contained
-    add_rect(slide, bx, by, bw, bh, fill=PANEL_ALT, line_color=HAIRLINE, line_pt=0.6)
-
-    # Bad uneven boxes (x, y, w, h, fill, text_color, text, font_pt)
-    boxes = [
-        (bx + 1.05, by + 0.20, 1.58, 0.46, BAD_BLUE, WHITE, "CEO / Managing\nPartner (Northstar)", 6.8),
-        (bx + 2.86, by + 0.14, 0.92, 0.60, BAD_RED, WHITE, "Board?\nAudit Comm.\n(Dotted??)", 6.0),
-        (bx + 0.16, by + 0.98, 1.16, 0.36, BAD_ORANGE, WHITE, "General Counsel", 6.2),
-        (bx + 1.38, by + 0.90, 0.94, 0.64, BAD_GREEN, WHITE, "COO\nOperations\n(195 staff!!)", 6.3),
-        (bx + 2.46, by + 1.08, 1.24, 0.36, BAD_PURPLE, WHITE, "CFO / Finance Dept.", 6.2),
-        (bx + 0.12, by + 1.72, 0.90, 0.56, BAD_YELLOW, INK, "Regulatory &\nCompliance\nTeam", 5.8),
-        (bx + 1.06, by + 1.88, 0.80, 0.32, BAD_CYAN, INK, "Contracts", 5.9),
-        (bx + 1.92, by + 1.74, 1.08, 0.60, BAD_PINK, WHITE, "Client Delivery\n& Eng. (East/West)", 5.8),
-        (bx + 3.06, by + 1.84, 0.78, 0.48, BAD_GRAY, WHITE, "IT & HR\nShared", 5.7),
-        (bx + 0.30, by + 2.66, 1.18, 0.38, BAD_GREEN, WHITE, "FP&A Reporting (46)", 5.8),
-        (bx + 1.66, by + 2.58, 0.98, 0.56, BAD_BLUE, WHITE, "Treasury, Tax\n& Payroll", 5.8),
-        (bx + 2.82, by + 2.74, 0.96, 0.34, BAD_ORANGE, WHITE, "Legacy Ops*", 5.8),
-        (bx + 0.80, by + 3.30, 1.64, 0.34, BAD_PURPLE, WHITE, "Integration PMO (Temp / Matrix)", 5.7),
-        (bx + 2.68, by + 3.26, 0.98, 0.44, BAD_YELLOW, INK, "External\nAdvisors", 5.7),
-    ]
-
-    # Messy diagonal & crossing connector lines drawn BEHIND boxes
-    lines = [
-        (bx + 1.84, by + 0.66, bx + 0.74, by + 0.98, RGBColor(0x55, 0x55, 0x55), 1.3, False),
-        (bx + 1.84, by + 0.66, bx + 1.85, by + 0.90, RGBColor(0x55, 0x55, 0x55), 1.3, False),
-        (bx + 1.84, by + 0.66, bx + 3.08, by + 1.08, RGBColor(0x55, 0x55, 0x55), 1.3, False),
-        (bx + 2.63, by + 0.43, bx + 2.86, by + 0.44, BAD_RED, 1.4, False),
-        (bx + 0.74, by + 1.34, bx + 0.57, by + 1.72, RGBColor(0x44, 0x44, 0x44), 1.2, False),
-        (bx + 0.74, by + 1.34, bx + 1.46, by + 1.88, RGBColor(0x44, 0x44, 0x44), 1.2, False),
-        (bx + 1.85, by + 1.54, bx + 2.46, by + 1.74, RGBColor(0x44, 0x44, 0x44), 1.2, False),
-        (bx + 1.85, by + 1.54, bx + 3.45, by + 1.84, RGBColor(0x44, 0x44, 0x44), 1.2, False),
-        (bx + 3.08, by + 1.44, bx + 0.89, by + 2.66, BAD_PURPLE, 1.1, False),
-        (bx + 3.08, by + 1.44, bx + 2.15, by + 2.58, BAD_PURPLE, 1.1, False),
-        (bx + 3.08, by + 1.44, bx + 3.30, by + 2.74, BAD_PURPLE, 1.1, False),
-        (bx + 1.85, by + 1.54, bx + 1.62, by + 3.30, BAD_RED, 1.0, True),
-        (bx + 3.32, by + 0.74, bx + 3.17, by + 3.26, BAD_ORANGE, 1.0, True),
-        (bx + 0.57, by + 2.28, bx + 1.62, by + 3.30, RGBColor(0x66, 0x66, 0x66), 1.0, False),
-    ]
-    for x1, y1, x2, y2, col, pt, dashed in lines:
-        add_line(slide, x1, y1, x2, y2, color=col, pt=pt, dashed=dashed)
-
-    for x, y, w, h, fill, tc, text, fpt in boxes:
-        add_rect(slide, x, y, w, h, fill=fill, line_color=WHITE, line_pt=1.2, rounded=True, radius=0.08)
-        add_textbox(
-            slide, x + 0.04, y + 0.02, w - 0.08, h - 0.04,
-            text, font=FONT_SANS, size=fpt, color=tc, bold=True,
-            align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, line_spacing=1.02,
+            slide,
+            cx + 0.62,
+            strip_y + 0.74,
+            col_w - 0.85,
+            0.30,
+            [
+                {
+                    "align": PP_ALIGN.LEFT,
+                    "runs": [
+                        {
+                            "text": caption,
+                            "font": FONT_MONO,
+                            "size": 9.0,
+                            "color": MUTED,
+                        }
+                    ],
+                }
+            ],
         )
 
-    # Footnote scribble mimicking SmartArt chaos
-    add_textbox(
-        slide, bx + 0.14, by + bh - 0.28, bw - 0.28, 0.22,
-        "*Lines cross between divisions; dashed rules undefined.",
-        font=FONT_SANS, size=6.8, color=SLATE, italic=True, align=PP_ALIGN.CENTER,
+    add_footer(slide, 1, 3)
+
+
+# ---------------------------------------------------------------------------
+# SLIDE 2 — Official Corporate Entity & Ownership Structure Chart (Hero)
+# ---------------------------------------------------------------------------
+def add_corp_box(slide, x, y, w, h, name, subtitle, is_parent=False):
+    if is_parent:
+        shp = add_rect(slide, x, y, w, h, fill=NAVY, line_color=NAVY, line_pt=1.5)
+        name_color = WHITE
+        sub_color = NAVY_SUB
+        name_size = 11.5
+        sub_size = 7.0
+    else:
+        shp = add_rect(slide, x, y, w, h, fill=WHITE, line_color=NAVY, line_pt=1.6)
+        # Subtle navy top band tucked cleanly inside the corporation box border
+        add_rect(slide, x + 0.012, y + 0.012, w - 0.024, 0.055, fill=NAVY)
+        name_color = INK
+        sub_color = MUTED
+        name_size = 9.5
+        sub_size = 6.5
+
+    set_text_runs(
+        shp.text_frame,
+        [
+            {
+                "align": PP_ALIGN.CENTER,
+                "space_after": 3,
+                "runs": [
+                    {
+                        "text": name,
+                        "font": FONT_SANS,
+                        "size": name_size,
+                        "bold": True,
+                        "color": name_color,
+                    }
+                ],
+            },
+            {
+                "align": PP_ALIGN.CENTER,
+                "runs": [
+                    {
+                        "text": subtitle,
+                        "font": FONT_MONO,
+                        "size": sub_size,
+                        "bold": False,
+                        "color": sub_color,
+                    }
+                ],
+            },
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
+        margins=(0.08, 0.08, 0.06, 0.04),
     )
+    return shp
+
+
+def add_llc_pill(slide, x, y, w, h, name, subtitle):
+    shp = add_pill(slide, x, y, w, h, fill=TEAL_SOFT, line_color=TEAL, line_pt=1.6)
+    set_text_runs(
+        shp.text_frame,
+        [
+            {
+                "align": PP_ALIGN.CENTER,
+                "space_after": 2,
+                "runs": [
+                    {
+                        "text": name,
+                        "font": FONT_SANS,
+                        "size": 9.0,
+                        "bold": True,
+                        "color": INK,
+                    }
+                ],
+            },
+            {
+                "align": PP_ALIGN.CENTER,
+                "runs": [
+                    {
+                        "text": subtitle,
+                        "font": FONT_MONO,
+                        "size": 6.5,
+                        "color": TEAL,
+                    }
+                ],
+            },
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
+        margins=(0.14, 0.14, 0.03, 0.03),
+    )
+    return shp
+
+
+def add_lp_triangle(slide, x, y, w, h, line1, line2, subtitle):
+    shp = add_triangle(slide, x, y, w, h, fill=BRONZE, line_color=BRONZE_DARK, line_pt=1.5)
+    # Place text in a separate transparent textbox anchored neatly inside the wide lower base.
+    # Use separate paragraphs (never embedded '\n') so LibreOffice centers every line accurately.
+    tb_w = w * 0.62
+    tb_h = h * 0.50
+    tb_x = x + (w - tb_w) / 2
+    tb_y = y + h - tb_h - 0.07
+    add_textbox(
+        slide,
+        tb_x,
+        tb_y,
+        tb_w,
+        tb_h,
+        [
+            {
+                "align": PP_ALIGN.CENTER,
+                "space_after": 0,
+                "line_spacing": 1.05,
+                "runs": [
+                    {
+                        "text": line1,
+                        "font": FONT_SANS,
+                        "size": 8.8,
+                        "bold": True,
+                        "color": WHITE,
+                    }
+                ],
+            },
+            {
+                "align": PP_ALIGN.CENTER,
+                "space_after": 2,
+                "line_spacing": 1.05,
+                "runs": [
+                    {
+                        "text": line2,
+                        "font": FONT_SANS,
+                        "size": 8.8,
+                        "bold": True,
+                        "color": WHITE,
+                    }
+                ],
+            },
+            {
+                "align": PP_ALIGN.CENTER,
+                "space_before": 1,
+                "runs": [
+                    {
+                        "text": subtitle,
+                        "font": FONT_MONO,
+                        "size": 6.1,
+                        "color": BRONZE_LIGHT,
+                    }
+                ],
+            },
+        ],
+        anchor=MSO_ANCHOR.BOTTOM,
+        margins=(0.0, 0.0, 0.0, 0.01),
+    )
+    return shp
+
+
+def add_jv_hexagon(slide, x, y, w, h, name, subtitle):
+    shp = add_hexagon(slide, x, y, w, h, fill=PLUM, line_color=PLUM_DARK, line_pt=1.5, adj=0.14)
+    set_text_runs(
+        shp.text_frame,
+        [
+            {
+                "align": PP_ALIGN.CENTER,
+                "space_after": 2,
+                "runs": [
+                    {
+                        "text": name,
+                        "font": FONT_SANS,
+                        "size": 9.0,
+                        "bold": True,
+                        "color": WHITE,
+                    }
+                ],
+            },
+            {
+                "align": PP_ALIGN.CENTER,
+                "runs": [
+                    {
+                        "text": subtitle,
+                        "font": FONT_MONO,
+                        "size": 6.3,
+                        "color": PLUM_LIGHT,
+                    }
+                ],
+            },
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
+        margins=(0.24, 0.24, 0.04, 0.04),
+    )
+    return shp
 
 
 def build_slide_2(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    set_slide_bg(slide, CANVAS)
+    set_slide_bg(slide, WHITE)
 
-    add_header(
+    # Top official navy stripe
+    add_rect(slide, 0.0, 0.0, SW, 0.07, fill=NAVY)
+
+    # Header text
+    add_textbox(
         slide,
-        "02  ·  BEFORE & AFTER TRANSFORMATION",
-        "From tangled SmartArt boxes to effortless reporting clarity",
-    )
-
-    # Left Panel: BEFORE · DEFAULT SMARTART
-    lx, ly, lw, lh = 0.65, 1.38, 4.32, 5.40
-    add_rect(slide, lx, ly, lw, lh, fill=WHITE, line_color=HAIRLINE, line_pt=0.85)
-    add_rect(slide, lx, ly, lw, 0.045, fill=SLATE_LIGHT)
-
-    add_textbox(
-        slide, lx + 0.20, ly + 0.16, 3.0, 0.24,
-        "BEFORE  ·  DEFAULT SMARTART",
-        font=FONT_MONO, size=7.8, color=SLATE, bold=True, valign=MSO_ANCHOR.MIDDLE,
-    )
-    add_pill(
-        slide, lx + lw - 0.92, ly + 0.16, 0.72, 0.22,
-        "UNEDITED", fill=PANEL_ALT, text_color=SLATE, font_size=6.0, bold=True,
-    )
-
-    draw_bad_smartart(slide, lx + 0.18, ly + 0.54, lw - 0.36, 4.02)
-
-    # 3 mono diagnosis tags at bottom of left panel
-    add_textbox(
-        slide, lx + 0.20, ly + 4.66, lw - 0.40, 0.20,
-        "DIAGNOSIS", font=FONT_MONO, size=6.2, color=SLATE_LIGHT, bold=True,
-    )
-    tags = ["CLASHING FILLS", "UNEVEN BOXES", "UNCLEAR TIERS"]
-    tx = lx + 0.20
-    tag_ws = [1.26, 1.18, 1.24]
-    for label, tw in zip(tags, tag_ws):
-        add_pill(
-            slide, tx, ly + 4.90, tw, 0.29,
-            label, fill=CANVAS, text_color=SLATE,
-            border_color=HAIRLINE, border_pt=0.75, font_size=6.5, bold=True,
-        )
-        tx += tw + 0.12
-
-    # Transition chevron between panels
-    chev = slide.shapes.add_shape(
-        MSO_SHAPE.RIGHT_ARROW, Inches(5.06), Inches(3.96), Inches(0.25), Inches(0.24)
-    )
-    chev.fill.solid()
-    chev.fill.fore_color.rgb = TEAL
-    chev.line.fill.background()
-    strip_shadow(chev)
-
-    # Right Panel: AFTER · DESIGNER-STRUCTURED HIERARCHY
-    rx, ry, rw, rh = 5.40, 1.38, 7.283, 5.40
-    add_rect(slide, rx, ry, rw, rh, fill=WHITE, line_color=HAIRLINE, line_pt=0.85)
-    add_rect(slide, rx, ry, rw, 0.045, fill=TEAL)
-
-    add_textbox(
-        slide, rx + 0.24, ry + 0.16, 4.6, 0.24,
-        "AFTER  ·  DESIGNER-STRUCTURED HIERARCHY",
-        font=FONT_MONO, size=7.8, color=TEAL, bold=True, valign=MSO_ANCHOR.MIDDLE,
-    )
-    add_pill(
-        slide, rx + rw - 1.38, ry + 0.16, 1.14, 0.22,
-        "3 TIERS · 420 FTE", fill=TEAL_TINT, text_color=TEAL, font_size=6.0, bold=True,
-    )
-
-    # Column geometry inside right panel
-    pad_x = 0.24
-    usable_w = rw - 2 * pad_x  # 6.803"
-    col_gap = 0.25
-    col_w = (usable_w - 2 * col_gap) / 3.0  # ~2.101"
-    col_xs = [rx + pad_x + i * (col_w + col_gap) for i in range(3)]
-    col_cxs = [x + col_w / 2.0 for x in col_xs]
-    center_cx = col_cxs[1]  # Exact center of panel & middle column
-
-    # TIER 1: CEO (Deep Charcoal #182026)
-    t1_w, t1_h = 2.38, 0.84
-    t1_x = center_cx - t1_w / 2.0
-    t1_y = ry + 0.62
-    add_rect(slide, t1_x, t1_y, t1_w, t1_h, fill=INK)
-    add_textbox(
-        slide, t1_x + 0.16, t1_y + 0.11, 1.1, 0.17,
-        "TIER 01", font=FONT_MONO, size=6.2, color=SLATE_LIGHT, bold=True,
-    )
-    add_pill(
-        slide, t1_x + t1_w - 0.78, t1_y + 0.09, 0.64, 0.20,
-        "420 FTE", fill=INK_PILL, text_color=SOFT_TEXT, font_size=5.8, bold=True,
+        0.50,
+        0.20,
+        10.0,
+        0.30,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {
+                        "text": "ALDERWOOD GLOBAL HOLDINGS, INC. — GLOBAL ENTITY STRUCTURE (AS OF Q4 2026)",
+                        "font": FONT_SANS,
+                        "size": 11.5,
+                        "bold": True,
+                        "color": INK,
+                    }
+                ],
+            }
+        ],
     )
     add_textbox(
-        slide, t1_x + 0.16, t1_y + 0.29, t1_w - 0.32, 0.28,
-        "CEO", font=FONT_SANS, size=14.0, color=WHITE, bold=True,
+        slide,
+        0.50,
+        0.47,
+        9.8,
+        0.24,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {
+                        "text": "Direct equity ownership tiers across parent, holding companies, operating LLCs, LP, and joint venture",
+                        "font": FONT_SANS,
+                        "size": 8.5,
+                        "color": MUTED,
+                    }
+                ],
+            }
+        ],
     )
+
+    # Top-right status pill
+    badge = add_rect(slide, SW - 2.48, 0.22, 1.98, 0.36, fill=CANVAS, line_color=RULE, line_pt=0.9)
+    set_text_runs(
+        badge.text_frame,
+        [
+            {
+                "align": PP_ALIGN.CENTER,
+                "runs": [
+                    {
+                        "text": "PRE-CLOSING · Q4 2026",
+                        "font": FONT_MONO,
+                        "size": 7.0,
+                        "bold": True,
+                        "color": NAVY,
+                    }
+                ],
+            }
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
+    )
+
+    add_line(slide, 0.50, 0.78, SW - 0.50, 0.78, color=RULE, pt=0.9)
+
+    # Subtle framing canvas behind the chart diagram area
+    add_rect(slide, 0.50, 0.90, SW - 1.00, 5.44, fill=CANVAS, line_color=RULE_LIGHT, line_pt=0.8)
+
+    # ------------------------------------------------------------------
+    # Symmetric 3-column grid coordinates
+    # ------------------------------------------------------------------
+    # Each column block is 3.45" wide. Outer margin inside slide = 0.65"
+    col_w = 3.45
+    col_gap = 0.84
+    c1_x = 0.65
+    c2_x = c1_x + col_w + col_gap   # 4.94
+    c3_x = c2_x + col_w + col_gap   # 9.23 (right edge = 12.68, right margin = 0.653)
+
+    c1_cx = c1_x + col_w / 2        # 2.375
+    c2_cx = c2_x + col_w / 2        # 6.665
+    c3_cx = c3_x + col_w / 2        # 10.955
+
+    # Spine inside each column (0.28" from left edge of parent box)
+    spine_off = 0.28
+    tick_len = 0.66
+    child_w = col_w - spine_off - tick_len  # 2.51"
+
+    # Row 1: Ultimate Parent (centered on c2_cx)
+    p_w = 4.00
+    p_h = 0.82
+    p_x = c2_cx - p_w / 2
+    p_y = 1.08
+    p_bot = p_y + p_h               # 1.90
+
+    # Distribution bus & Row 2 vertical drops
+    bus_y = 2.22
+    r2_y = 2.74
+    r2_rect_h = 0.84
+    r2_tri_h = 1.12                 # Triangle extends to y = 3.86 (base fits text comfortably)
+
+    # ------------------------------------------------------------------
+    # Draw ALL connector lines FIRST (so pills & boxes sit cleanly on top)
+    # ------------------------------------------------------------------
+    # Parent drop to horizontal bus
+    add_line(slide, c2_cx, p_bot, c2_cx, bus_y, color=LINE_DARK, pt=1.5)
+    # Horizontal bus spanning all 3 column centers
+    add_line(slide, c1_cx, bus_y, c3_cx, bus_y, color=LINE_DARK, pt=1.5)
+    # Vertical drops to Row 2
+    add_line(slide, c1_cx, bus_y, c1_cx, r2_y, color=LINE_DARK, pt=1.5)
+    add_line(slide, c2_cx, bus_y, c2_cx, r2_y, color=LINE_DARK, pt=1.5)
+    add_line(slide, c3_cx, bus_y, c3_cx, r2_y, color=LINE_DARK, pt=1.5)
+
+    # Mgmt rollover dashed side leader from center drop (15% Mgmt Rollover)
+    add_line(slide, c2_cx + 0.28, 2.48, c2_cx + 0.68, 2.48, color=BRONZE, pt=1.1, dash="dash")
+
+    # Row 3 Y positions (2 children per column)
+    ch_h = 0.72
+    ch1_y = 4.18
+    ch1_cy = ch1_y + ch_h / 2       # 4.54
+    ch2_y = 5.30
+    ch2_cy = ch2_y + ch_h / 2       # 5.66
+
+    # Column 1 spine & ticks
+    s1_x = c1_x + spine_off
+    add_line(slide, s1_x, r2_y + r2_rect_h, s1_x, ch2_cy, color=LINE_DARK, pt=1.4)
+    add_line(slide, s1_x, ch1_cy, s1_x + tick_len, ch1_cy, color=LINE_DARK, pt=1.4)
+    add_line(slide, s1_x, ch2_cy, s1_x + tick_len, ch2_cy, color=LINE_DARK, pt=1.4)
+
+    # Column 2 spine & ticks (starts cleanly at bottom base of LP triangle)
+    s2_x = c2_x + spine_off
+    add_line(slide, s2_x, r2_y + r2_tri_h, s2_x, ch2_cy, color=LINE_DARK, pt=1.4)
+    add_line(slide, s2_x, ch1_cy, s2_x + tick_len, ch1_cy, color=LINE_DARK, pt=1.4)
+    add_line(slide, s2_x, ch2_cy, s2_x + tick_len, ch2_cy, color=LINE_DARK, pt=1.4)
+
+    # Column 3 spine & ticks
+    s3_x = c3_x + spine_off
+    add_line(slide, s3_x, r2_y + r2_rect_h, s3_x, ch2_cy, color=LINE_DARK, pt=1.4)
+    add_line(slide, s3_x, ch1_cy, s3_x + tick_len, ch1_cy, color=LINE_DARK, pt=1.4)
+    add_line(slide, s3_x, ch2_cy, s3_x + tick_len, ch2_cy, color=LINE_DARK, pt=1.4)
+
+    # ------------------------------------------------------------------
+    # Draw Row 1 Parent
+    # ------------------------------------------------------------------
+    add_corp_box(
+        slide,
+        p_x,
+        p_y,
+        p_w,
+        p_h,
+        "Alderwood Global Holdings, Inc.",
+        "DELAWARE CORPORATION  ·  ULTIMATE PARENT",
+        is_parent=True,
+    )
+
+    # ------------------------------------------------------------------
+    # Draw Row 2 Entities
+    # ------------------------------------------------------------------
+    add_corp_box(
+        slide,
+        c1_x,
+        r2_y,
+        col_w,
+        r2_rect_h,
+        "Alderwood North America Corp.",
+        "DE · CORPORATION",
+        is_parent=False,
+    )
+    add_lp_triangle(
+        slide,
+        c2_x,
+        r2_y,
+        col_w,
+        r2_tri_h,
+        "Alderwood",
+        "Ventures, LP",
+        "DE · LIMITED PARTNERSHIP",
+    )
+    add_corp_box(
+        slide,
+        c3_x,
+        r2_y,
+        col_w,
+        r2_rect_h,
+        "Alderwood Europe GmbH",
+        "GERMANY · CORPORATION (GMBH)",
+        is_parent=False,
+    )
+
+    # Row 2 Ownership % Pills
+    add_ownership_pill(slide, c1_cx, 2.48, "100%", w=0.58, h=0.22, border=NAVY, text_color=NAVY)
+    add_ownership_pill(slide, c2_cx, 2.48, "85%", w=0.54, h=0.22, border=BRONZE, text_color=BRONZE_DARK)
+    add_ownership_pill(slide, c3_cx, 2.48, "100%", w=0.58, h=0.22, border=NAVY, text_color=NAVY)
+
+    # Mgmt Rollover side callout
+    roll_pill = add_rect(slide, c2_cx + 0.68, 2.365, 1.44, 0.23, fill=BRONZE_SOFT, line_color=BRONZE, line_pt=0.8)
+    set_text_runs(
+        roll_pill.text_frame,
+        [
+            {
+                "align": PP_ALIGN.CENTER,
+                "runs": [
+                    {
+                        "text": "15% Mgmt Rollover",
+                        "font": FONT_MONO,
+                        "size": 6.6,
+                        "bold": True,
+                        "color": BRONZE_DARK,
+                    }
+                ],
+            }
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
+        margins=(0.02, 0.02, 0.0, 0.0),
+    )
+
+    # ------------------------------------------------------------------
+    # Draw Row 3 Entities + % Pills
+    # ------------------------------------------------------------------
+    # Column 1 children (North America Corp.)
+    ch1_x = s1_x + tick_len
+    add_llc_pill(slide, ch1_x, ch1_y, child_w, ch_h, "Pacific Diagnostics, LLC", "DE · LLC")
+    add_llc_pill(slide, ch1_x, ch2_y, child_w, ch_h, "Summit IP Licensing, LLC", "DE · LLC")
+    add_ownership_pill(slide, s1_x + tick_len / 2, ch1_cy, "100%", w=0.54, h=0.21, border=TEAL, text_color=TEAL)
+    add_ownership_pill(slide, s1_x + tick_len / 2, ch2_cy, "100%", w=0.54, h=0.21, border=TEAL, text_color=TEAL)
+
+    # Column 2 children (Alderwood Ventures, LP)
+    ch2_x = s2_x + tick_len
+    add_jv_hexagon(slide, ch2_x, ch1_y, child_w, ch_h, "Helios MedTech JV", "UK · JOINT VENTURE")
     add_textbox(
-        slide, t1_x + 0.16, t1_y + 0.56, t1_w - 0.32, 0.20,
-        "Managing Partner / CEO", font=FONT_SANS, size=8.3, color=SOFT_TEXT,
+        slide,
+        ch2_x,
+        ch1_y + ch_h + 0.04,
+        child_w,
+        0.22,
+        [
+            {
+                "align": PP_ALIGN.CENTER,
+                "runs": [
+                    {
+                        "text": "40% External Partner",
+                        "font": FONT_MONO,
+                        "size": 6.6,
+                        "bold": True,
+                        "color": PLUM,
+                    }
+                ],
+            }
+        ],
     )
+    add_llc_pill(slide, ch2_x, ch2_y, child_w, ch_h, "Apex Supply Chain, LLC", "DE · LLC")
+    add_ownership_pill(slide, s2_x + tick_len / 2, ch1_cy, "60%", w=0.50, h=0.21, border=PLUM, text_color=PLUM_DARK)
+    add_ownership_pill(slide, s2_x + tick_len / 2, ch2_cy, "100%", w=0.54, h=0.21, border=TEAL, text_color=TEAL)
 
-    # Dashed Amber Advisory Link -> External Audit Committee
-    adv_x = t1_x + t1_w + 0.42
-    adv_w = (rx + rw - pad_x) - adv_x  # cleanly aligned to right inner margin
-    adv_h = 0.72
-    adv_y = t1_y + (t1_h - adv_h) / 2.0
-    add_line(
-        slide, t1_x + t1_w, t1_y + t1_h / 2.0, adv_x, adv_y + adv_h / 2.0,
-        color=AMBER, pt=1.5, dashed=True,
-    )
-    add_rect(
-        slide, adv_x, adv_y, adv_w, adv_h,
-        fill=AMBER_TINT, line_color=AMBER, line_pt=1.0, dashed=True,
-    )
+    # Column 3 children (Alderwood Europe GmbH)
+    ch3_x = s3_x + tick_len
+    add_corp_box(slide, ch3_x, ch1_y, child_w, ch_h, "Rhine Valley Labs GmbH", "GERMANY · CORP", is_parent=False)
+    add_llc_pill(slide, ch3_x, ch2_y, child_w, ch_h, "Nordic Clinical Services, LLC", "UK · LLC")
     add_textbox(
-        slide, adv_x + 0.12, adv_y + 0.09, adv_w - 0.24, 0.16,
-        "ADVISORY · DOTTED LINE", font=FONT_MONO, size=5.5, color=AMBER, bold=True,
+        slide,
+        ch3_x,
+        ch2_y + ch_h + 0.04,
+        child_w,
+        0.22,
+        [
+            {
+                "align": PP_ALIGN.CENTER,
+                "runs": [
+                    {
+                        "text": "25% Minority Holder",
+                        "font": FONT_MONO,
+                        "size": 6.6,
+                        "color": MUTED,
+                    }
+                ],
+            }
+        ],
     )
+    add_ownership_pill(slide, s3_x + tick_len / 2, ch1_cy, "100%", w=0.54, h=0.21, border=NAVY, text_color=NAVY)
+    add_ownership_pill(slide, s3_x + tick_len / 2, ch2_cy, "75%", w=0.50, h=0.21, border=TEAL, text_color=TEAL)
+
+    # ------------------------------------------------------------------
+    # Bottom Compact Horizontal Entity & Ownership Legend Bar
+    # ------------------------------------------------------------------
+    leg_y = 6.46
+    leg_h = 0.56
+    add_rect(slide, 0.50, leg_y, SW - 1.00, leg_h, fill=WHITE, line_color=RULE, line_pt=0.9)
+
+    # Legend label block on left
+    add_rect(slide, 0.50, leg_y, 1.48, leg_h, fill=NAVY)
     add_textbox(
-        slide, adv_x + 0.12, adv_y + 0.27, adv_w - 0.24, 0.24,
-        "External Audit", font=FONT_SANS, size=9.2, color=INK, bold=True,
+        slide,
+        0.50,
+        leg_y,
+        1.48,
+        leg_h,
+        [
+            {
+                "align": PP_ALIGN.CENTER,
+                "runs": [
+                    {
+                        "text": "ENTITY & KEY",
+                        "font": FONT_MONO,
+                        "size": 7.5,
+                        "bold": True,
+                        "color": WHITE,
+                    }
+                ],
+            }
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
     )
+
+    # 4 entity shape swatches + line swatch
+    cy = leg_y + leg_h / 2
+    items_x = [2.18, 4.18, 5.75, 8.20, 10.22]
+
+    # 1. Rectangle = Corporation
+    add_rect(slide, items_x[0], cy - 0.12, 0.42, 0.24, fill=NAVY, line_color=NAVY, line_pt=1.2)
     add_textbox(
-        slide, adv_x + 0.12, adv_y + 0.46, adv_w - 0.24, 0.18,
-        "Committee", font=FONT_SANS, size=8.5, color=SLATE,
+        slide,
+        items_x[0] + 0.50,
+        leg_y,
+        1.45,
+        leg_h,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {"text": "Corporation", "font": FONT_SANS, "size": 8.0, "bold": True, "color": INK},
+                    {"text": "  (Inc./GmbH)", "font": FONT_MONO, "size": 6.2, "color": MUTED},
+                ],
+            }
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
     )
 
-    # Orthogonal connector: Tier 1 -> horizontal rail -> Tier 2 cards
-    t2_y = t1_y + t1_h + 0.54
-    rail_y = t1_y + t1_h + 0.27
-    add_vline_bar(slide, center_cx, t1_y + t1_h, rail_y - (t1_y + t1_h), 1.5, INK)
-    add_hline_bar(slide, col_cxs[0], rail_y, col_cxs[2] - col_cxs[0], 1.5, INK)
-
-    # TIER 2 & TIER 3 DATA
-    divisions = [
-        {
-            "title": "General Counsel",
-            "sub": "Legal & Compliance",
-            "fte": "38 FTE",
-            "teams": [
-                ("Regulatory & Risk", "M. Alvarez · 18 FTE"),
-                ("Contracts & IP", "D. Okafor · 20 FTE"),
-            ],
-        },
-        {
-            "title": "Chief Operating Officer",
-            "sub": "Operations & Delivery",
-            "fte": "195 FTE",
-            "teams": [
-                ("Client Delivery", "R. Patel · 118 FTE"),
-                ("People & IT Ops", "S. Kim · 77 FTE"),
-            ],
-        },
-        {
-            "title": "Chief Financial Officer",
-            "sub": "Finance & Treasury",
-            "fte": "84 FTE",
-            "teams": [
-                ("FP&A & Reporting", "J. Brooks · 46 FTE"),
-                ("Treasury & Tax", "L. Chen · 38 FTE"),
-            ],
-        },
-    ]
-
-    t2_h = 0.86
-    t3_h = 0.64
-    t3_gap = 0.18
-
-    for i, div in enumerate(divisions):
-        cx_col = col_xs[i]
-        ccx = col_cxs[i]
-
-        # Drop tick from rail to Tier 2 card
-        add_vline_bar(slide, ccx, rail_y, t2_y - rail_y, 1.5, INK)
-
-        # Tier 2 Teal Card
-        add_rect(slide, cx_col, t2_y, col_w, t2_h, fill=TEAL)
-        add_textbox(
-            slide, cx_col + 0.13, t2_y + 0.10, 0.90, 0.16,
-            "TIER 02", font=FONT_MONO, size=5.9, color=TEAL_SUB, bold=True,
-        )
-        add_pill(
-            slide, cx_col + col_w - 0.74, t2_y + 0.08, 0.62, 0.19,
-            div["fte"], fill=TEAL_DARK, text_color=WHITE, font_size=5.6, bold=True,
-        )
-        add_textbox(
-            slide, cx_col + 0.13, t2_y + 0.30, col_w - 0.24, 0.28,
-            div["title"], font=FONT_SANS, size=10.2, color=WHITE, bold=True,
-        )
-        add_textbox(
-            slide, cx_col + 0.13, t2_y + 0.56, col_w - 0.24, 0.20,
-            div["sub"], font=FONT_SANS, size=7.8, color=TEAL_SUB,
-        )
-
-        # Left-rail orthogonal spine to 2 Tier 3 cards
-        spine_x = cx_col + 0.14
-        t3_x = cx_col + 0.29
-        t3_w = col_w - 0.29
-        t3_y1 = t2_y + t2_h + 0.30
-        t3_y2 = t3_y1 + t3_h + t3_gap
-
-        add_vline_bar(
-            slide, spine_x, t2_y + t2_h,
-            (t3_y2 + t3_h / 2.0) - (t2_y + t2_h), 1.35, INK,
-        )
-
-        for (team_name, team_meta), ty in zip(div["teams"], (t3_y1, t3_y2)):
-            add_hline_bar(slide, spine_x, ty + t3_h / 2.0, t3_x - spine_x, 1.35, INK)
-            add_rect(slide, t3_x, ty, t3_w, t3_h, fill=WHITE, line_color=HAIRLINE, line_pt=0.8)
-            add_rect(slide, t3_x, ty, 0.055, t3_h, fill=TEAL)
-            add_textbox(
-                slide, t3_x + 0.14, ty + 0.12, t3_w - 0.22, 0.23,
-                team_name, font=FONT_SANS, size=9.1, color=INK, bold=True,
-            )
-            add_textbox(
-                slide, t3_x + 0.14, ty + 0.36, t3_w - 0.22, 0.18,
-                team_meta, font=FONT_MONO, size=6.2, color=SLATE,
-            )
-
-    # Bottom clean legend strip inside After panel
-    leg_y = ry + rh - 0.44
-    add_rect(slide, rx + pad_x, leg_y - 0.10, usable_w, 0.01, fill=HAIRLINE)
-
-    add_hline_bar(slide, rx + pad_x, leg_y + 0.10, 0.34, 1.5, INK)
+    # 2. Pill = LLC
+    add_pill(slide, items_x[1], cy - 0.12, 0.44, 0.24, fill=TEAL_SOFT, line_color=TEAL, line_pt=1.3)
     add_textbox(
-        slide, rx + pad_x + 0.42, leg_y + 0.00, 1.15, 0.20,
-        "Direct Report", font=FONT_SANS, size=7.6, color=SLATE, valign=MSO_ANCHOR.MIDDLE,
+        slide,
+        items_x[1] + 0.52,
+        leg_y,
+        1.00,
+        leg_h,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {"text": "LLC", "font": FONT_SANS, "size": 8.0, "bold": True, "color": INK},
+                    {"text": "  (Pill)", "font": FONT_MONO, "size": 6.2, "color": MUTED},
+                ],
+            }
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
     )
 
-    add_line(slide, rx + pad_x + 1.68, leg_y + 0.10, rx + pad_x + 2.02, leg_y + 0.10, color=AMBER, pt=1.5, dashed=True)
+    # 3. Triangle = Limited Partnership
+    add_triangle(slide, items_x[2], cy - 0.14, 0.40, 0.28, fill=BRONZE, line_color=BRONZE_DARK, line_pt=1.1)
     add_textbox(
-        slide, rx + pad_x + 2.10, leg_y + 0.00, 1.60, 0.20,
-        "Advisory / Dotted-Line", font=FONT_SANS, size=7.6, color=AMBER, valign=MSO_ANCHOR.MIDDLE,
+        slide,
+        items_x[2] + 0.48,
+        leg_y,
+        1.90,
+        leg_h,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {"text": "Limited Partnership", "font": FONT_SANS, "size": 8.0, "bold": True, "color": INK},
+                    {"text": "  (LP)", "font": FONT_MONO, "size": 6.2, "color": MUTED},
+                ],
+            }
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
     )
 
-    # Compact tier swatches on right
-    sw_x = rx + rw - pad_x - 2.68
-    for swatch_fill, border, lbl in [
-        (INK, None, "T1 Exec"),
-        (TEAL, None, "T2 Lead"),
-        (WHITE, HAIRLINE, "T3 Team"),
-    ]:
-        add_rect(slide, sw_x, leg_y + 0.04, 0.14, 0.12, fill=swatch_fill, line_color=border, line_pt=0.75)
-        add_textbox(
-            slide, sw_x + 0.19, leg_y + 0.00, 0.68, 0.20,
-            lbl, font=FONT_MONO, size=6.2, color=SLATE, valign=MSO_ANCHOR.MIDDLE,
-        )
-        sw_x += 0.90
+    # 4. Hexagon = Joint Venture
+    add_hexagon(slide, items_x[3], cy - 0.13, 0.42, 0.26, fill=PLUM, line_color=PLUM_DARK, line_pt=1.1, adj=0.18)
+    add_textbox(
+        slide,
+        items_x[3] + 0.50,
+        leg_y,
+        1.42,
+        leg_h,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {"text": "Joint Venture", "font": FONT_SANS, "size": 8.0, "bold": True, "color": INK},
+                    {"text": "  (JV)", "font": FONT_MONO, "size": 6.2, "color": MUTED},
+                ],
+            }
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
+    )
 
-    add_footer(slide, "02 / 03")
+    # Vertical divider before connector notation
+    add_line(slide, items_x[4] - 0.18, leg_y + 0.12, items_x[4] - 0.18, leg_y + leg_h - 0.12, color=RULE, pt=0.9)
+
+    # 5. Solid Line = Direct Equity Ownership %
+    add_line(slide, items_x[4], cy, items_x[4] + 0.44, cy, color=LINE_DARK, pt=1.5)
+    add_textbox(
+        slide,
+        items_x[4] + 0.52,
+        leg_y,
+        2.05,
+        leg_h,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {"text": "Direct Equity Ownership %", "font": FONT_SANS, "size": 8.0, "bold": True, "color": INK},
+                ],
+            }
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
+    )
+
+    add_footer(slide, 2, 3)
 
 
-def add_callout_leader(slide, ax, ay, tx, ty, side="right"):
-    """Draw a crisp flat hairline callout leader from anchor dot to label."""
-    add_oval(slide, ax - 0.038, ay - 0.038, 0.076, 0.076, fill=TEAL)
-    add_hline_bar(slide, min(ax, tx), ay, abs(tx - ax), 0.9, SLATE_LIGHT)
-    if abs(ty - ay) > 0.005:
-        add_vline_bar(slide, tx, min(ay, ty), abs(ty - ay), 0.9, SLATE_LIGHT)
-
-
+# ---------------------------------------------------------------------------
+# SLIDE 3 — Entity Legend, Ownership Summary & Restructuring Notes
+# ---------------------------------------------------------------------------
 def build_slide_3(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, CANVAS)
 
-    add_header(
+    add_rect(slide, 0.0, 0.0, SW, 0.07, fill=NAVY)
+
+    # Eyebrow & Headline
+    add_textbox(
         slide,
-        "03  ·  THE DESIGNER'S ORG CHART SYSTEM",
-        "Four structural rules that keep complex org charts readable",
-    )
-
-    # Left 60%: Anatomy Diagram Panel
-    ax, ay, aw, ah = 0.65, 1.38, 7.12, 5.40
-    add_rect(slide, ax, ay, aw, ah, fill=WHITE, line_color=HAIRLINE, line_pt=0.85)
-    add_rect(slide, ax, ay, aw, 0.045, fill=INK)
-
-    add_textbox(
-        slide, ax + 0.28, ay + 0.18, 4.2, 0.22,
-        "CARD & CONNECTOR ANATOMY",
-        font=FONT_MONO, size=7.8, color=INK, bold=True, valign=MSO_ANCHOR.MIDDLE,
-    )
-    add_pill(
-        slide, ax + aw - 1.34, ay + 0.16, 1.06, 0.24,
-        "SPEC · v1.0", fill=CANVAS, text_color=SLATE,
-        border_color=HAIRLINE, border_pt=0.65, font_size=6.2, bold=True,
-    )
-
-    # Specimen Card (centered cleanly with callout room left & right)
-    cx, cy, cw, ch = ax + 2.02, ay + 0.56, 2.74, 1.24
-    add_rect(slide, cx, cy, cw, ch, fill=WHITE, line_color=HAIRLINE, line_pt=1.0)
-    add_rect(slide, cx, cy, 0.11, ch, fill=TEAL)  # Tier Accent Bar
-
-    add_textbox(
-        slide, cx + 0.24, cy + 0.16, cw - 0.36, 0.30,
-        "VP, Client Delivery", font=FONT_SANS, size=14.2, color=INK, bold=True,
+        0.50,
+        0.22,
+        9.0,
+        0.24,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {
+                        "text": "SCHEDULE A  ·  ENTITY REGISTER & LEGAL CHARTING STANDARDS",
+                        "font": FONT_MONO,
+                        "size": 8.0,
+                        "bold": True,
+                        "color": TEAL,
+                    }
+                ],
+            }
+        ],
     )
     add_textbox(
-        slide, cx + 0.24, cy + 0.49, cw - 0.36, 0.24,
-        "Rachel Patel", font=FONT_SANS, size=10.8, color=SLATE,
+        slide,
+        0.50,
+        0.46,
+        11.0,
+        0.42,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {
+                        "text": "Ownership summary and entity classification key",
+                        "font": FONT_SANS,
+                        "size": 21,
+                        "bold": True,
+                        "color": INK,
+                    }
+                ],
+            }
+        ],
     )
-    add_pill(
-        slide, cx + 0.24, cy + 0.84, 0.90, 0.24,
-        "118 FTE", fill=TEAL_TINT, text_color=TEAL, font_size=6.8, bold=True,
+    add_line(slide, 0.50, 0.96, SW - 0.50, 0.96, color=RULE, pt=0.9)
+
+    # ------------------------------------------------------------------
+    # LEFT COLUMN (55%): Official Entity & Equity Schedule Table
+    # ------------------------------------------------------------------
+    left_x = 0.50
+    left_w = 7.05
+    add_textbox(
+        slide,
+        left_x,
+        1.12,
+        left_w,
+        0.26,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {
+                        "text": "ENTITY & DIRECT EQUITY SCHEDULE",
+                        "font": FONT_MONO,
+                        "size": 8.0,
+                        "bold": True,
+                        "color": NAVY,
+                    }
+                ],
+            }
+        ],
     )
 
-    # Left callout: Tier Accent Bar
-    add_callout_leader(slide, cx + 0.055, cy + 0.62, ax + 1.56, cy + 0.62)
-    add_textbox(
-        slide, ax + 0.26, cy + 0.44, 1.24, 0.20,
-        "TIER ACCENT BAR", font=FONT_MONO, size=6.6, color=TEAL,
-        bold=True, align=PP_ALIGN.RIGHT,
-    )
-    add_textbox(
-        slide, ax + 0.26, cy + 0.63, 1.24, 0.20,
-        "0.11\" level indicator", font=FONT_SANS, size=7.6, color=SLATE,
-        align=PP_ALIGN.RIGHT,
-    )
-
-    # Right callouts (stepped gently vertically so labels have generous breathing room)
-    r_label_x = cx + cw + 0.46
-    # Callout 1: Bold Role Title (angled up slightly via clean elbow)
-    add_callout_leader(slide, cx + cw - 0.34, cy + 0.30, r_label_x - 0.08, cy + 0.16)
-    add_textbox(
-        slide, r_label_x, cy - 0.02, 1.78, 0.19,
-        "BOLD TITLE", font=FONT_MONO, size=6.5, color=INK, bold=True,
-    )
-    add_textbox(
-        slide, r_label_x, cy + 0.16, 1.78, 0.17,
-        "Noto Sans Bold · role", font=FONT_SANS, size=7.4, color=SLATE,
-    )
-
-    # Callout 2: Regular Name (straight horizontal)
-    add_callout_leader(slide, cx + cw - 0.72, cy + 0.62, r_label_x - 0.08, cy + 0.62)
-    add_textbox(
-        slide, r_label_x, cy + 0.45, 1.78, 0.19,
-        "REGULAR NAME", font=FONT_MONO, size=6.5, color=INK, bold=True,
-    )
-    add_textbox(
-        slide, r_label_x, cy + 0.63, 1.78, 0.17,
-        "Noto Sans Regular · #52606D", font=FONT_SANS, size=7.2, color=SLATE,
-    )
-
-    # Callout 3: Mono Headcount Pill (elbow down slightly)
-    add_callout_leader(slide, cx + 1.14, cy + 0.96, r_label_x - 0.08, cy + 1.08)
-    add_textbox(
-        slide, r_label_x, cy + 0.91, 1.78, 0.19,
-        "MONO HEADCOUNT PILL", font=FONT_MONO, size=6.5, color=TEAL, bold=True,
-    )
-    add_textbox(
-        slide, r_label_x, cy + 1.09, 1.78, 0.17,
-        "JetBrainsMono · fixed width", font=FONT_SANS, size=7.4, color=SLATE,
-    )
-
-    # Small dimension caption under specimen card
-    add_textbox(
-        slide, cx, cy + ch + 0.10, cw, 0.18,
-        "FIXED PEER PROPORTIONS  ·  2.2 : 1 ASPECT RATIO",
-        font=FONT_MONO, size=5.9, color=SLATE_LIGHT, align=PP_ALIGN.CENTER,
-    )
-
-    # Divider 1
-    div1_y = ay + 2.22
-    add_rect(slide, ax + 0.28, div1_y, aw - 0.56, 0.012, fill=HAIRLINE)
-
-    # Section 2: Connector Semantics
-    add_textbox(
-        slide, ax + 0.28, div1_y + 0.16, 4.0, 0.20,
-        "CONNECTOR SEMANTICS", font=FONT_MONO, size=7.4, color=SLATE, bold=True,
-    )
-
-    cbox_y = div1_y + 0.44
-    cbox_w = (aw - 0.56 - 0.26) / 2.0  # ~3.15"
-    cbox_h = 0.88
-
-    # Solid 1.5pt Charcoal -> Direct Report
-    add_rect(slide, ax + 0.28, cbox_y, cbox_w, cbox_h, fill=CANVAS, line_color=HAIRLINE, line_pt=0.7)
-    add_oval(slide, ax + 0.52, cbox_y + 0.30, 0.09, 0.09, fill=INK)
-    add_hline_bar(slide, ax + 0.565, cbox_y + 0.345, 0.86, 1.5, INK)
-    add_oval(slide, ax + 1.40, cbox_y + 0.30, 0.09, 0.09, fill=INK)
-    add_textbox(
-        slide, ax + 1.66, cbox_y + 0.17, cbox_w - 1.50, 0.24,
-        "Direct Report", font=FONT_SANS, size=9.8, color=INK, bold=True,
-    )
-    add_textbox(
-        slide, ax + 1.66, cbox_y + 0.41, cbox_w - 1.50, 0.34,
-        "Solid 1.5pt Charcoal\nFormal line authority",
-        font=FONT_MONO, size=6.1, color=SLATE, line_spacing=1.25,
-    )
-
-    # Dashed 1.5pt Amber -> Dotted-Line / Advisory
-    rbox_x = ax + 0.28 + cbox_w + 0.26
-    add_rect(slide, rbox_x, cbox_y, cbox_w, cbox_h, fill=AMBER_TINT, line_color=HAIRLINE, line_pt=0.7)
-    add_oval(slide, rbox_x + 0.24, cbox_y + 0.30, 0.09, 0.09, fill=AMBER)
-    add_line(slide, rbox_x + 0.31, cbox_y + 0.345, rbox_x + 1.15, cbox_y + 0.345, color=AMBER, pt=1.5, dashed=True)
-    add_oval(slide, rbox_x + 1.12, cbox_y + 0.30, 0.09, 0.09, fill=AMBER)
-    add_textbox(
-        slide, rbox_x + 1.38, cbox_y + 0.17, cbox_w - 1.48, 0.24,
-        "Dotted-Line / Advisory", font=FONT_SANS, size=9.8, color=AMBER, bold=True,
-    )
-    add_textbox(
-        slide, rbox_x + 1.38, cbox_y + 0.41, cbox_w - 1.48, 0.34,
-        "Dashed 1.5pt Amber\nMatrix or board oversight",
-        font=FONT_MONO, size=6.1, color=SLATE, line_spacing=1.25,
-    )
-
-    # Divider 2
-    div2_y = cbox_y + cbox_h + 0.22
-    add_rect(slide, ax + 0.28, div2_y, aw - 0.56, 0.012, fill=HAIRLINE)
-
-    # Section 3: Color-by-Tier Legend
-    add_textbox(
-        slide, ax + 0.28, div2_y + 0.16, 4.0, 0.20,
-        "COLOR-BY-TIER LEGEND", font=FONT_MONO, size=7.4, color=SLATE, bold=True,
-    )
-
-    lcard_y = div2_y + 0.44
-    lcard_w = (aw - 0.56 - 2 * 0.22) / 3.0  # ~2.04"
-    lcard_h = 0.94
-    tiers = [
-        ("TIER 01", "Executive", "CEO / Managing Partner", INK, WHITE, SOFT_TEXT, "#182026", None),
-        ("TIER 02", "Division Lead", "C-Suite / Functional Head", TEAL, WHITE, TEAL_SUB, "#0F6D6E", None),
-        ("TIER 03", "Practice Lead", "Team / Regional Lead", WHITE, INK, SLATE, "#FFFFFF", HAIRLINE),
-    ]
-    for i, (tag, role, desc, fill_c, tc, sub_c, hex_code, border_c) in enumerate(tiers):
-        lx_i = ax + 0.28 + i * (lcard_w + 0.22)
-        add_rect(slide, lx_i, lcard_y, lcard_w, lcard_h, fill=fill_c, line_color=border_c, line_pt=0.85)
-        if i == 2:
-            add_rect(slide, lx_i, lcard_y, 0.06, lcard_h, fill=TEAL)
-        add_textbox(
-            slide, lx_i + 0.16, lcard_y + 0.14, 0.86, 0.16,
-            tag, font=FONT_MONO, size=5.9, color=sub_c, bold=True,
-        )
-        add_textbox(
-            slide, lx_i + lcard_w - 0.80, lcard_y + 0.14, 0.66, 0.16,
-            hex_code, font=FONT_MONO, size=5.6, color=sub_c, align=PP_ALIGN.RIGHT,
-        )
-        add_textbox(
-            slide, lx_i + 0.16, lcard_y + 0.36, lcard_w - 0.28, 0.26,
-            role, font=FONT_SANS, size=11.0, color=tc, bold=True,
-        )
-        add_textbox(
-            slide, lx_i + 0.16, lcard_y + 0.64, lcard_w - 0.28, 0.20,
-            desc, font=FONT_SANS, size=7.5, color=sub_c,
-        )
-
-    # Right 40%: 4 Crisp Numbered Design Rules
-    rx, ry, rw = 8.05, 1.38, 4.633
-    rules = [
-        (
-            "01",
-            "Color Encodes Tier,\nNot Department",
-            "Assign fills strictly to reporting level so executives read hierarchy instantly. Reserve amber for advisory links.",
-        ),
-        (
-            "02",
-            "Strict 90° Orthogonal\nConnectors",
-            "Route every reporting line along horizontal and vertical rails. Eliminate diagonal lines, curves, and crossings.",
-        ),
-        (
-            "03",
-            "Fixed Card Geometry &\nType Hierarchy",
-            "Lock card width, height, padding, and font roles across peers so box size never implies unintended seniority.",
-        ),
-        (
-            "04",
-            "Cap Depth at 3 Tiers\nPer Slide",
-            "Present one uncluttered overview, then break deeper teams onto follow-on slides to preserve boardroom legibility.",
-        ),
+    rows_data = [
+        ("Entity Name", "Type", "Jurisdiction", "Direct Parent", "% Owned"),
+        ("Alderwood Global Holdings, Inc.", "Corp", "US (DE)", "Ultimate Parent", "—"),
+        ("Alderwood North America Corp.", "Corp", "US (DE)", "Global Holdings, Inc.", "100%"),
+        ("Alderwood Ventures, LP", "LP", "US (DE)", "Global Holdings, Inc.", "85%"),
+        ("Alderwood Europe GmbH", "Corp", "Germany", "Global Holdings, Inc.", "100%"),
+        ("Pacific Diagnostics, LLC", "LLC", "US (DE)", "North America Corp.", "100%"),
+        ("Summit IP Licensing, LLC", "LLC", "US (DE)", "North America Corp.", "100%"),
+        ("Helios MedTech JV", "JV", "UK", "Ventures, LP", "60%"),
+        ("Apex Supply Chain, LLC", "LLC", "US (DE)", "Ventures, LP", "100%"),
+        ("Rhine Valley Labs GmbH", "Corp", "Germany", "Europe GmbH", "100%"),
+        ("Nordic Clinical Services, LLC", "LLC", "UK", "Europe GmbH", "75%"),
     ]
 
-    rule_h = 1.215
-    rule_gap = 0.18
-    for i, (num, title, body) in enumerate(rules):
-        ry_i = ry + i * (rule_h + rule_gap)
-        add_rect(slide, rx, ry_i, rw, rule_h, fill=WHITE, line_color=HAIRLINE, line_pt=0.85)
-        add_rect(slide, rx, ry_i, 0.065, rule_h, fill=TEAL)
+    type_colors = {
+        "Corp": NAVY,
+        "LLC": TEAL,
+        "LP": BRONZE_DARK,
+        "JV": PLUM,
+    }
 
-        # Number badge
-        add_rect(slide, rx + 0.22, ry_i + 0.20, 0.46, 0.34, fill=TEAL_TINT, rounded=True, radius=0.14)
+    tbl_shape = slide.shapes.add_table(
+        len(rows_data), 5, Inches(left_x), Inches(1.42), Inches(left_w), Inches(4.65)
+    )
+    tbl = tbl_shape.table
+    col_widths = [2.42, 0.70, 0.98, 2.08, 0.87]
+    for ci, cw in enumerate(col_widths):
+        tbl.columns[ci].width = Inches(cw)
+
+    for ri, row in enumerate(rows_data):
+        tbl.rows[ri].height = Inches(0.41 if ri == 0 else 0.42)
+        for ci, val in enumerate(row):
+            cell = tbl.cell(ri, ci)
+            cell.fill.solid()
+            if ri == 0:
+                cell.fill.fore_color.rgb = NAVY
+                set_cell_border(cell, "B", "1E2D40", 12700)
+                clear_cell_side_borders(cell, ("L", "R", "T"))
+                align = PP_ALIGN.CENTER if ci in (1, 2, 4) else PP_ALIGN.LEFT
+                set_text_runs(
+                    cell.text_frame,
+                    [
+                        {
+                            "align": align,
+                            "runs": [
+                                {
+                                    "text": val,
+                                    "font": FONT_MONO,
+                                    "size": 7.5,
+                                    "bold": True,
+                                    "color": WHITE,
+                                }
+                            ],
+                        }
+                    ],
+                    anchor=MSO_ANCHOR.MIDDLE,
+                    margins=(0.08, 0.06, 0.02, 0.02),
+                )
+            else:
+                cell.fill.fore_color.rgb = WHITE if ri % 2 == 1 else PANEL_BG
+                set_cell_border(cell, "B", "E2E8F0", 6350)
+                clear_cell_side_borders(cell, ("L", "R", "T"))
+
+                if ci == 0:
+                    font, size, bold, color, align = FONT_SANS, 8.2, (ri == 1), INK, PP_ALIGN.LEFT
+                elif ci == 1:
+                    font, size, bold, color, align = FONT_MONO, 7.3, True, type_colors.get(val, INK), PP_ALIGN.CENTER
+                elif ci == 2:
+                    font, size, bold, color, align = FONT_MONO, 7.2, False, MUTED, PP_ALIGN.CENTER
+                elif ci == 3:
+                    font, size, bold, color, align = FONT_SANS, 7.9, False, MUTED, PP_ALIGN.LEFT
+                else:
+                    font, size, bold, color, align = FONT_MONO, 7.8, True, INK, PP_ALIGN.CENTER
+
+                set_text_runs(
+                    cell.text_frame,
+                    [
+                        {
+                            "align": align,
+                            "runs": [
+                                {
+                                    "text": val,
+                                    "font": font,
+                                    "size": size,
+                                    "bold": bold,
+                                    "color": color,
+                                }
+                            ],
+                        }
+                    ],
+                    anchor=MSO_ANCHOR.MIDDLE,
+                    margins=(0.08, 0.06, 0.02, 0.02),
+                )
+
+    # Outer table frame border
+    add_rect(slide, left_x, 1.42, left_w, 4.61, fill=None, line_color=RULE, line_pt=0.9)
+
+    # Footnote box beneath table
+    add_rect(slide, left_x, 6.20, left_w, 0.72, fill=WHITE, line_color=RULE, line_pt=0.8)
+    add_rect(slide, left_x, 6.20, 0.06, 0.72, fill=BRONZE)
+    add_textbox(
+        slide,
+        left_x + 0.18,
+        6.28,
+        left_w - 0.30,
+        0.58,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "space_after": 2,
+                "runs": [
+                    {
+                        "text": "NON-WHOLLY-OWNED STAKES",
+                        "font": FONT_MONO,
+                        "size": 7.0,
+                        "bold": True,
+                        "color": BRONZE_DARK,
+                    }
+                ],
+            },
+            {
+                "align": PP_ALIGN.LEFT,
+                "line_spacing": 1.25,
+                "runs": [
+                    {
+                        "text": "Alderwood Ventures, LP holds a 15% management rollover interest. Helios MedTech JV is 40% owned by an external strategic partner. Nordic Clinical Services, LLC includes a 25% minority holder stake.",
+                        "font": FONT_SANS,
+                        "size": 7.8,
+                        "color": MUTED,
+                    }
+                ],
+            },
+        ],
+    )
+
+    # ------------------------------------------------------------------
+    # RIGHT COLUMN (45%): Visual Key & Legal Charting Standards
+    # ------------------------------------------------------------------
+    right_x = 7.85
+    right_w = SW - 0.50 - right_x  # 4.983"
+
+    # Card 1: Standard Entity Shapes
+    c1_y, c1_h = 1.42, 2.58
+    add_textbox(
+        slide,
+        right_x,
+        1.12,
+        right_w,
+        0.26,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {
+                        "text": "VISUAL KEY & LEGAL CHARTING STANDARDS",
+                        "font": FONT_MONO,
+                        "size": 8.0,
+                        "bold": True,
+                        "color": NAVY,
+                    }
+                ],
+            }
+        ],
+    )
+    add_rect(slide, right_x, c1_y, right_w, c1_h, fill=WHITE, line_color=RULE, line_pt=0.9)
+    add_rect(slide, right_x, c1_y, right_w, 0.045, fill=NAVY)
+
+    add_textbox(
+        slide,
+        right_x + 0.22,
+        c1_y + 0.14,
+        right_w - 0.44,
+        0.24,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {
+                        "text": "ENTITY CLASSIFICATION SHAPES",
+                        "font": FONT_MONO,
+                        "size": 7.0,
+                        "bold": True,
+                        "color": MUTED,
+                    }
+                ],
+            }
+        ],
+    )
+
+    key_rows = [
+        ("rect", "Corporation", "Inc., Corp., GmbH — separate corporate taxpayer & board governance."),
+        ("pill", "Limited Liability Company", "LLC — flexible member-managed operating or IP holding vehicle."),
+        ("tri", "Limited Partnership", "LP — GP/LP fund or rollover partnership structure."),
+        ("hex", "Joint Venture / Trust", "JV / Trust — co-owned strategic venture or fiduciary vehicle."),
+    ]
+    for i, (kind, title, desc) in enumerate(key_rows):
+        ry = c1_y + 0.46 + i * 0.51
+        sx = right_x + 0.24
+        if kind == "rect":
+            add_rect(slide, sx, ry + 0.07, 0.48, 0.28, fill=NAVY, line_color=NAVY, line_pt=1.2)
+        elif kind == "pill":
+            add_pill(slide, sx, ry + 0.07, 0.48, 0.28, fill=TEAL_SOFT, line_color=TEAL, line_pt=1.3)
+        elif kind == "tri":
+            add_triangle(slide, sx + 0.03, ry + 0.04, 0.42, 0.34, fill=BRONZE, line_color=BRONZE_DARK, line_pt=1.2)
+        elif kind == "hex":
+            add_hexagon(slide, sx, ry + 0.06, 0.48, 0.30, fill=PLUM, line_color=PLUM_DARK, line_pt=1.2, adj=0.18)
+
         add_textbox(
-            slide, rx + 0.22, ry_i + 0.20, 0.46, 0.34,
-            num, font=FONT_MONO, size=10.5, color=TEAL, bold=True,
-            align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE,
+            slide,
+            sx + 0.64,
+            ry + 0.01,
+            right_w - 1.06,
+            0.40,
+            [
+                {
+                    "align": PP_ALIGN.LEFT,
+                    "space_after": 1,
+                    "runs": [
+                        {
+                            "text": title,
+                            "font": FONT_SANS,
+                            "size": 8.6,
+                            "bold": True,
+                            "color": INK,
+                        }
+                    ],
+                },
+                {
+                    "align": PP_ALIGN.LEFT,
+                    "runs": [
+                        {
+                            "text": desc,
+                            "font": FONT_SANS,
+                            "size": 7.2,
+                            "color": MUTED,
+                        }
+                    ],
+                },
+            ],
         )
 
+    # Card 2: Connector Line Notation
+    c2_y, c2_h = 4.18, 1.02
+    add_rect(slide, right_x, c2_y, right_w, c2_h, fill=WHITE, line_color=RULE, line_pt=0.9)
+    add_rect(slide, right_x, c2_y, right_w, 0.045, fill=TEAL)
+
+    add_textbox(
+        slide,
+        right_x + 0.22,
+        c2_y + 0.14,
+        right_w - 0.44,
+        0.22,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {
+                        "text": "CONNECTOR LINE NOTATION",
+                        "font": FONT_MONO,
+                        "size": 7.0,
+                        "bold": True,
+                        "color": MUTED,
+                    }
+                ],
+            }
+        ],
+    )
+
+    # Solid line sample
+    add_line(slide, right_x + 0.24, c2_y + 0.50, right_x + 0.88, c2_y + 0.50, color=LINE_DARK, pt=1.6)
+    add_textbox(
+        slide,
+        right_x + 1.02,
+        c2_y + 0.38,
+        right_w - 1.24,
+        0.24,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {"text": "Solid Line — ", "font": FONT_SANS, "size": 8.1, "bold": True, "color": INK},
+                    {"text": "Direct equity ownership (%)", "font": FONT_SANS, "size": 8.0, "color": MUTED},
+                ],
+            }
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
+    )
+
+    # Dashed line sample
+    add_line(slide, right_x + 0.24, c2_y + 0.78, right_x + 0.88, c2_y + 0.78, color=BRONZE, pt=1.3, dash="dash")
+    add_textbox(
+        slide,
+        right_x + 1.02,
+        c2_y + 0.66,
+        right_w - 1.24,
+        0.24,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {"text": "Dashed Line — ", "font": FONT_SANS, "size": 8.1, "bold": True, "color": INK},
+                    {"text": "Contractual / IP license or rollover", "font": FONT_SANS, "size": 8.0, "color": MUTED},
+                ],
+            }
+        ],
+        anchor=MSO_ANCHOR.MIDDLE,
+    )
+
+    # Card 3: Closing Binder Verification Notes
+    c3_y, c3_h = 5.38, 1.54
+    add_rect(slide, right_x, c3_y, right_w, c3_h, fill=WHITE, line_color=RULE, line_pt=0.9)
+    add_rect(slide, right_x, c3_y, right_w, 0.045, fill=PLUM)
+
+    add_textbox(
+        slide,
+        right_x + 0.22,
+        c3_y + 0.14,
+        right_w - 0.44,
+        0.22,
+        [
+            {
+                "align": PP_ALIGN.LEFT,
+                "runs": [
+                    {
+                        "text": "CLOSING BINDER VERIFICATION NOTES",
+                        "font": FONT_MONO,
+                        "size": 7.0,
+                        "bold": True,
+                        "color": MUTED,
+                    }
+                ],
+            }
+        ],
+    )
+
+    notes = [
+        ("01", "Reconcile every percentage against signed stock ledgers, LLC operating agreements, and LP schedules."),
+        ("02", "Flag minority and external JV stakes separately so economic vs. voting control is unambiguous."),
+        ("03", "Confirm charter jurisdiction and entity suffix match current good-standing certificates pre-closing."),
+    ]
+    for i, (num, text) in enumerate(notes):
+        ny = c3_y + 0.42 + i * 0.36
         add_textbox(
-            slide, rx + 0.82, ry_i + 0.14, rw - 1.02, 0.46,
-            title, font=FONT_SANS, size=11.6, color=INK, bold=True, line_spacing=1.08,
+            slide,
+            right_x + 0.22,
+            ny,
+            0.30,
+            0.30,
+            [
+                {
+                    "align": PP_ALIGN.LEFT,
+                    "runs": [
+                        {
+                            "text": num,
+                            "font": FONT_MONO,
+                            "size": 7.5,
+                            "bold": True,
+                            "color": PLUM,
+                        }
+                    ],
+                }
+            ],
         )
         add_textbox(
-            slide, rx + 0.82, ry_i + 0.62, rw - 1.02, 0.48,
-            body, font=FONT_SANS, size=8.4, color=SLATE, line_spacing=1.28,
+            slide,
+            right_x + 0.50,
+            ny,
+            right_w - 0.72,
+            0.34,
+            [
+                {
+                    "align": PP_ALIGN.LEFT,
+                    "line_spacing": 1.15,
+                    "runs": [
+                        {
+                            "text": text,
+                            "font": FONT_SANS,
+                            "size": 7.5,
+                            "color": MUTED,
+                        }
+                    ],
+                }
+            ],
         )
 
-    add_footer(slide, "03 / 03")
+    add_footer(slide, 3, 3)
 
 
 def main():
@@ -929,7 +1643,7 @@ def main():
     build_slide_3(prs)
 
     prs.save(str(OUT_PPTX))
-    print(f"Saved: {OUT_PPTX}")
+    print(f"Saved {OUT_PPTX}")
 
 
 if __name__ == "__main__":
