@@ -156,11 +156,36 @@
       font-size: 0.9rem;
       padding: 12px 24px;
       text-decoration: none;
+      border: 1px solid var(--accent);
       transition: background 0.15s ease;
     }
 
     .btn-primary:hover {
       background: #892615;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 12px 18px;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--ink);
+      color: var(--cream);
     }
 
     .hero-motif {
@@ -545,6 +570,7 @@
         font-size: 1.02rem;
       }
       .btn-primary,
+      .btn-secondary,
       .dl-link,
       .footer-links a,
       .lightbox-nav,
@@ -613,7 +639,11 @@
           <p class="hero-pitch">
             I turn dense business and legal material into clear PowerPoint decks and PDF&nbsp;documents.
           </p>
-          <a href="#work" class="btn-primary">View selected work</a>
+          <div class="hero-actions">
+            <a href="#work" class="btn-primary">View selected work</a>
+            <a href="mailto:an.belcher74@gmail.com" class="btn-secondary">an.belcher74@gmail.com</a>
+            <a href="https://www.linkedin.com/in/aaron-belcher-803b08117" target="_blank" rel="noopener" class="btn-secondary">LinkedIn</a>
+          </div>
         </div>
         <div class="hero-motif" aria-hidden="true">
           <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
